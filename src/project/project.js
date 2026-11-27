@@ -14,7 +14,7 @@ const words = translatePage({
     when: 'When <small>approximate</small>', whenHint: 'e.g. March 2027', location: 'Location', locationHint: 'e.g. Istanbul',
     idea: 'The idea', ideaHint: 'What would you like to make? Format, mood, references…', send: 'Send', sending: 'Sending…', or: 'Or email',
     missing: 'Please fill in your name, a valid email, the project type and the idea.',
-    failed: 'Your message couldn’t be sent just now. Please try again, or email <a href="mailto:ardakurucu8@gmail.com">ardakurucu8@gmail.com</a>.',
+    failed: 'Your message couldn’t be sent just now. Please try again, or email <a href="mailto:info@ardakurucu.com">info@ardakurucu.com</a>.',
     sentMeta: 'Message sent', thanks: 'Thank <em>you.</em>', thanksLead: 'Your message is on its way. I’ll get back to you by email as soon as I can.', backFull: 'Back to the portfolio',
   },
   tr: {
@@ -25,7 +25,7 @@ const words = translatePage({
     when: 'Ne zaman <small>yaklaşık</small>', whenHint: 'ör. Mart 2027', location: 'Konum', locationHint: 'ör. İstanbul',
     idea: 'Fikir', ideaHint: 'Ne yapmak istiyorsun? Format, atmosfer, referanslar…', send: 'Gönder', sending: 'Gönderiliyor…', or: 'Ya da e-posta at',
     missing: 'Lütfen adını, geçerli bir e-posta adresini, proje türünü ve fikrini yaz.',
-    failed: 'Mesajın şu an gönderilemedi. Lütfen tekrar dene ya da <a href="mailto:ardakurucu8@gmail.com">ardakurucu8@gmail.com</a> adresine yaz.',
+    failed: 'Mesajın şu an gönderilemedi. Lütfen tekrar dene ya da <a href="mailto:info@ardakurucu.com">info@ardakurucu.com</a> adresine yaz.',
     sentMeta: 'Mesaj gönderildi', thanks: '<em>Teşekkürler.</em>', thanksLead: 'Mesajın yola çıktı. En kısa sürede e-postayla dönüş yapacağım.', backFull: 'Portfolyoya dön',
   },
 }, (current) => { lang = current; });

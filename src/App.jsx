@@ -19,7 +19,7 @@ const filters = ['All', 'Video', 'Photography', 'AI / Generative'];
 const copy = {
   descriptor: 'Visual Creative',
   services: 'Videography / Photography / Design',
-  email: 'ardakurucu8@gmail.com',
+  email: 'info@ardakurucu.com',
   instagram: 'https://www.instagram.com/kurucuvisuals/',
 };
 

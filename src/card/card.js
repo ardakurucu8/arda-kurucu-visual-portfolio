@@ -22,7 +22,7 @@ const contact = {
   title: 'Visual Creative',
   org: 'Kurucuvisuals',
   phone: '+905321710401',
-  email: 'ardakurucu8@gmail.com',
+  email: 'info@ardakurucu.com',
   instagram: 'https://www.instagram.com/kurucuvisuals/',
 };
 
