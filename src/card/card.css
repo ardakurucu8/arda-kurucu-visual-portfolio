@@ -41,6 +41,8 @@ h1 em { display: block; text-transform: none; font-size: .8em; letter-spacing: -
 
 .save { margin-top: 18px; width: 100%; display: flex; justify-content: center; gap: 10px; align-items: center; background: #f3f1ea; color: #0b0b0a; border: 0; border-radius: 99px; padding: 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .save:active { transform: scale(.985); }
+.save-hint { margin: 14px 0 0; padding: 14px 16px; border: 1px solid rgba(243,241,234,.22); border-radius: 14px; color: #d9d4c7; font-size: 13px; line-height: 1.5; display: grid; gap: 10px; }
+.save-hint button { justify-self: start; border: 0; background: none; color: #f3f1ea; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .qr-toggle { display: block; margin: 14px auto 0; border: 0; background: none; color: #8f8c84; cursor: pointer; padding: 6px; }
 
 .qr { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px; background: rgba(11,11,10,.88); backdrop-filter: blur(6px); }

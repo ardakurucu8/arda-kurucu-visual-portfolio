@@ -1,16 +1,18 @@
 import QRCode from 'qrcode';
 import {translatePage} from '../lang.js';
 
-translatePage({
+const words = translatePage({
   en: {
     title: 'Arda Kurucu — Digital card', meta: 'Digital card', tagline: 'moving images.', role: 'Visual Creative — videography, photography & design.',
     options: 'Contact options', works: 'Selected works', start: 'Start a project', save: 'Save contact',
     qrOpen: 'Tap to show QR code', qrTitle: 'Scan to open this card', qrLabel: 'QR code for this card', qrClose: 'Close ×',
+    inApp: 'This app’s built-in browser can’t save contacts. Open this page in Safari and tap Save contact again.', copy: 'Copy link', copied: 'Link copied',
   },
   tr: {
     title: 'Arda Kurucu — Dijital kart', meta: 'Dijital kart', tagline: 'hareketli görüntüler.', role: 'Görsel Yaratıcı — video, fotoğraf ve tasarım.',
     options: 'İletişim seçenekleri', works: 'Seçkiler', start: 'Proje başlat', save: 'Kişiyi kaydet',
     qrOpen: 'QR kodu göstermek için dokun', qrTitle: 'Bu kartı açmak için tara', qrLabel: 'Bu kartın QR kodu', qrClose: 'Kapat ×',
+    inApp: 'Bu uygulamanın içindeki tarayıcı kişi kaydedemiyor. Sayfayı Safari’de açıp Kişiyi kaydet’e tekrar dokun.', copy: 'Linki kopyala', copied: 'Link kopyalandı',
   },
 });
 
@@ -44,5 +46,42 @@ function setupQr() {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !panel.hidden) close(); });
 }
 
+// "Save contact" links to /arda-kurucu.vcf. Safari and Chrome on iPhone open it as a new contact,
+// but the browsers built into other apps (Google app, Instagram, Facebook, LinkedIn…) ignore it.
+// There, hand the file to Safari (iOS 17+ understands x-safari-https://); if nothing happens,
+// explain how to open the card in Safari, with a copy-link button.
+function setupSave() {
+  const save = document.getElementById('save');
+  const hint = document.getElementById('save-hint');
+  const agent = navigator.userAgent;
+  const iPhone = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  const inApp = /GSA\/|Instagram|FBAN|FBAV|FB_IAB|LinkedInApp|Twitter|Snapchat|Line\/|TikTok|musical_ly|Pinterest/.test(agent);
+  if (!iPhone || !inApp) return;
+  save.addEventListener('click', (event) => {
+    event.preventDefault();
+    const file = new URL(save.getAttribute('href'), window.location.href).href;
+    let left = false;
+    const away = () => { left = true; };
+    document.addEventListener('visibilitychange', away, {once: true});
+    window.addEventListener('pagehide', away, {once: true});
+    window.location.href = `x-safari-${file}`;
+    window.setTimeout(() => { if (!left && document.visibilityState === 'visible') showHint(); }, 1500);
+  });
+  function showHint() {
+    const text = words();
+    hint.innerHTML = '';
+    const message = Object.assign(document.createElement('span'), {textContent: text.inApp});
+    const copy = Object.assign(document.createElement('button'), {type: 'button', className: 'mono', textContent: text.copy});
+    copy.addEventListener('click', () => {
+      const url = `${window.location.origin}/card/`;
+      const done = () => { copy.textContent = words().copied; };
+      navigator.clipboard?.writeText(url).then(done, () => window.prompt(text.copy, url));
+    });
+    hint.append(message, copy);
+    hint.hidden = false;
+  }
+}
+
+setupSave();
 setupQr();
 startReel();
