@@ -56,7 +56,8 @@
           <a href="https://www.instagram.com/kurucuvisuals/" target="_blank" rel="noreferrer"><b><span class="mono">04</span>Instagram</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
         </nav>
 
-        <button type="button" class="save" id="save"><span data-t="save">Save contact</span> <svg class="ar" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" /></svg></button>
+        <!-- A real .vcf file (scripts/vcard.mjs): opens "add contact" in Safari and Chrome alike. -->
+        <a class="save" id="save" href="/arda-kurucu.vcf" type="text/vcard"><span data-t="save">Save contact</span> <svg class="ar" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" /></svg></a>
         <button type="button" class="qr-toggle mono" id="qr-open" data-t="qrOpen">Tap to show QR code</button>
       </main>
 

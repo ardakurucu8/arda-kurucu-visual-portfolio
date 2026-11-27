@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/media-sizes.mjs",
+    "predev": "node scripts/media-sizes.mjs && node scripts/vcard.mjs",
     "dev": "vite --host 0.0.0.0",
-    "prebuild": "node scripts/media-sizes.mjs",
+    "prebuild": "node scripts/media-sizes.mjs && node scripts/vcard.mjs",
     "build": "vite build && node scripts/project-pages.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "capture": "node scripts/capture-screenshots.mjs"

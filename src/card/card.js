@@ -15,16 +15,6 @@ translatePage({
 });
 
 
-const contact = {
-  name: 'Arda Kurucu',
-  given: 'Arda',
-  family: 'Kurucu',
-  title: 'Visual Creative',
-  org: 'Kurucuvisuals',
-  phone: '+905321710401',
-  email: 'info@ardakurucu.com',
-  instagram: 'https://www.instagram.com/kurucuvisuals/',
-};
 
 // Background reel: a single muted loop. Phones sometimes refuse autoplay (low-power mode,
 // data saver); then the still poster stays, and the first touch anywhere starts it.
@@ -37,43 +27,6 @@ function startReel() {
   play();
   document.addEventListener('touchstart', play, {once: true, passive: true});
   document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-}
-
-// Contact photo for the vCard: fetched once from /media/card-photo.jpg if it exists.
-let photoBase64 = '';
-fetch('/media/card-photo.jpg').then((response) => (response.ok ? response.blob() : null)).then((blob) => {
-  if (!blob || !blob.type.startsWith('image/')) return;
-  const reader = new FileReader();
-  reader.onload = () => { photoBase64 = String(reader.result).split(',')[1] || ''; };
-  reader.readAsDataURL(blob);
-}).catch(() => {});
-const photoLines = () => (photoBase64 ? [`PHOTO;ENCODING=b;TYPE=JPEG:${photoBase64}`] : []);
-
-// "Save contact" hands the phone a vCard; the site address is taken from wherever the card is hosted.
-function saveContact() {
-  const esc = (value) => value.replace(/[,;\\]/g, (char) => `\\${char}`);
-  const lines = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `N:${esc(contact.family)};${esc(contact.given)};;;`,
-    `FN:${esc(contact.name)}`,
-    `ORG:${esc(contact.org)}`,
-    `TITLE:${esc(contact.title)}`,
-    `TEL;TYPE=CELL:${contact.phone}`,
-    `EMAIL;TYPE=INTERNET:${contact.email}`,
-    `URL:${window.location.origin}/`,
-    `X-SOCIALPROFILE;TYPE=instagram:${contact.instagram}`,
-    ...photoLines(),
-    'END:VCARD',
-  ];
-  const blob = new Blob([lines.join('\r\n')], {type: 'text/vcard;charset=utf-8'});
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = 'Arda-Kurucu.vcf';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
 }
 
 function setupQr() {
@@ -91,6 +44,5 @@ function setupQr() {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !panel.hidden) close(); });
 }
 
-document.getElementById('save').addEventListener('click', saveContact);
 setupQr();
 startReel();
