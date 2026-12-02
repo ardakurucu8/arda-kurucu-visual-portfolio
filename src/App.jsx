@@ -233,9 +233,12 @@ function JustifiedGallery({images, title, alt, large}) {
 }
 
 const projectPath = (project) => `/work/${project.slug}/`;
+// Earlier project addresses that now live under another project.
+const SLUG_ALIASES = {'lubemak-lounge': 'corporate'};
 const indexFromPath = () => {
   const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
-  const index = match ? projects.findIndex((project) => project.slug === decodeURIComponent(match[1])) : -1;
+  const slug = match ? SLUG_ALIASES[decodeURIComponent(match[1])] || decodeURIComponent(match[1]) : null;
+  const index = slug ? projects.findIndex((project) => project.slug === slug) : -1;
   return index >= 0 ? index : null;
 };
 const SITE_TITLE = document.title;

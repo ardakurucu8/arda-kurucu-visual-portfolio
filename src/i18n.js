@@ -223,11 +223,12 @@ const projectsTr = {
     alt: 'Karanlık bir odada stüdyo monitöründe parlayan Çalkala yazısı',
     summary: 'Çalkala için bir stüdyo kaydı—canlı başlık tasarımı, loş stüdyo ışığı ve müziğe göre akan tempo.',
   },
-  'lubemak-lounge': {
-    genre: 'Tanıtım Filmi / Spor', role: 'Video / Kurgu', label: 'VİDEO / TANITIM',
-    videos: ['Tanıtım filmi', 'Lounge turu'],
+  corporate: {
+    title: 'Kurumsal', lang: 'tr',
+    genre: 'Tanıtım Filmi / Lansman', role: 'Video / Kurgu', label: 'VİDEO / KURUMSAL',
+    videos: ['Lubemak Lounge · Tanıtım filmi', 'Lubemak Lounge · Lounge turu', 'Powerpool AI · Lansman'],
     alt: 'Lubemak Lounge’da ışıklı, çıtalı bir duvarda 1907 arması',
-    summary: 'Fenerbahçe Chobani Stadyumu’nun 1907 tribünündeki Lubemak Lounge için tanıtım filmleri—taraftarlar, aileler ve maç günü atmosferi. Lyro Digital iş birliğiyle.',
+    summary: 'Lyro Digital iş birliğiyle markalar için tanıtım filmleri: Fenerbahçe Chobani Stadyumu’nun 1907 tribünündeki Lubemak Lounge—taraftarlar, aileler ve maç günü atmosferi—ve 10. yılını kutlayan ES Kariyer çatısı altında geliştirilen powerpool.ai yazılımının lansmanı.',
   },
   dance: {
     title: 'Dans', lang: 'tr',

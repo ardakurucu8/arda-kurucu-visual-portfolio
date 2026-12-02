@@ -13,7 +13,11 @@ const swap = (html, pattern, value) => {
   return html.replace(pattern, value);
 };
 
-for (const project of projects) {
+// Earlier addresses that now open another project (keep in step with SLUG_ALIASES in App.jsx).
+const aliases = {'lubemak-lounge': 'corporate'};
+const pages = [...projects.map((project) => [project.slug, project]), ...Object.entries(aliases).map(([old, slug]) => [old, projects.find((project) => project.slug === slug)])];
+
+for (const [path, project] of pages) {
   const url = `${site}/work/${project.slug}/`;
   const title = escape(`${project.title} — Arda Kurucu`);
   const description = escape(project.summary);
@@ -30,8 +34,8 @@ for (const project of projects) {
   html = swap(html, /(<meta property="og:url" content=")[^"]*/, `$1${url}`);
   html = swap(html, /(<meta property="og:image" content=")[^"]*/, `$1${image}`);
   html = swap(html, /(<meta name="twitter:image" content=")[^"]*/, `$1${image}`);
-  mkdirSync(`dist/work/${project.slug}`, {recursive: true});
-  writeFileSync(`dist/work/${project.slug}/index.html`, html);
+  mkdirSync(`dist/work/${path}`, {recursive: true});
+  writeFileSync(`dist/work/${path}/index.html`, html);
 }
 
 const urls = ['/', '/card/', '/project/', ...projects.map((project) => `/work/${project.slug}/`)];
