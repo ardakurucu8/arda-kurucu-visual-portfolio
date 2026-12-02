@@ -2,14 +2,14 @@
 // then what the visitor picked before on this device, otherwise English.
 export const LANGS = ['en', 'tr'];
 
-export function initialLang() {
+export function initialLang(fallback = 'en') {
   const asked = new URLSearchParams(window.location.search).get('lang');
   if (LANGS.includes(asked)) return asked;
   try {
     const saved = window.localStorage.getItem('lang');
     if (LANGS.includes(saved)) return saved;
   } catch { /* storage blocked */ }
-  return 'en'; // first visit always opens in English
+  return fallback; // first visit: English (the digital card passes 'tr')
 }
 
 export function saveLang(lang) {
@@ -20,8 +20,8 @@ export function saveLang(lang) {
 
 /** Plain-page helper: fills [data-t] (text), [data-t-html] (markup), [data-t-placeholder] and
  *  [data-t-aria] from `dict[lang]`, and draws the EN / TR switch into every [data-lang-switch]. */
-export function translatePage(dict, onChange) {
-  let lang = initialLang();
+export function translatePage(dict, onChange, fallback = 'en') {
+  let lang = initialLang(fallback);
   const apply = () => {
     const words = dict[lang];
     document.documentElement.lang = lang;

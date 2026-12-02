@@ -14,7 +14,7 @@ const words = translatePage({
     qrOpen: 'QR kodu göstermek için dokun', qrTitle: 'Bu kartı açmak için tara', qrLabel: 'Bu kartın QR kodu', qrClose: 'Kapat ×',
     inApp: 'iPhone’da bir siteden kişi eklemeyi sadece Safari yapabiliyor. Sayfayı Safari’de açıp Kişiyi kaydet’e tekrar dokun.', copy: 'Linki kopyala', copied: 'Link kopyalandı',
   },
-});
+}, null, 'tr'); // the card opens in Turkish unless the visitor picked English
 
 
 
@@ -36,7 +36,8 @@ function setupQr() {
   const canvas = document.getElementById('qr-canvas');
   const openButton = document.getElementById('qr-open');
   const closeButton = document.getElementById('qr-close');
-  const url = `${window.location.origin}/card/`;
+  // The QR code always opens the Turkish card.
+  const url = `${window.location.origin}/card/?lang=tr`;
   QRCode.toCanvas(canvas, url, {width: 560, margin: 1, color: {dark: '#0b0b0a', light: '#f3f1ea'}});
   const open = () => { panel.hidden = false; closeButton.focus(); };
   const close = () => { panel.hidden = true; openButton.focus(); };
