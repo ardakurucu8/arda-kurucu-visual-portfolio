@@ -21,6 +21,8 @@ export default defineConfig({
         main: 'index.html',
         card: 'card/index.html',
         project: 'project/index.html',
+        // Brand discovery form for clients: only reached by a direct link (noindex, not linked, not in the sitemap).
+        brandForm: 'marka-kesif-formu/index.html',
         notFound: '404.html',
       },
     },

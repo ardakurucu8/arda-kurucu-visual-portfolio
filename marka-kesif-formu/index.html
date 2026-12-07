@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1216">
+<title>Marka Keşif Formu — Kurucuvisuals</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<!-- Only reached by a direct link: not linked from the site, noindex, not in the sitemap. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Headings use ardakurucu.com's own fonts (Switzer + Newsreader italic, self-hosted); body text keeps Space Grotesk. -->
+<link rel="preload" href="/fonts/switzer-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/fonts.css">
+<style>
+/* Kurucuvisuals: dark ground, ultramarine shadow, a little orange light. Heavy condensed sans + one italic serif word. */
+:root{
+  --bg:#0d1216; --black:#02070a; --night:#0c243c; --ultra:#0c3c9c;
+  --orange:#fc734d; --ink:#f1eee7; --muted:#a8a69f; --red:#871101; --red-text:#e8654f;
+  --line:rgba(241,238,231,.16); --field:rgba(241,238,231,.045);
+  --f-heavy:'Switzer',Arial,Helvetica,sans-serif; --f-script:'Newsreader',Georgia,'Times New Roman',serif; --f-example:'Instrument Serif','Times New Roman',serif; --f-body:'Space Grotesk',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;min-height:100%;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 620px at 12% -8%,rgba(12,60,156,.55),transparent 62%),
+   radial-gradient(700px 520px at 100% 40%,rgba(12,36,60,.8),transparent 65%),
+   radial-gradient(620px 460px at 92% 108%,rgba(252,115,77,.13),transparent 62%)}
+body::after{content:"";position:fixed;inset:-50%;z-index:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,.bar{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.micro{font:600 11px/1.3 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(232,101,79,.5);margin-left:8px;vertical-align:middle}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{height:20px;width:auto;display:block;overflow:visible}
+.bar{position:sticky;top:0;z-index:5;height:3px;background:rgba(241,238,231,.08)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ultra),var(--orange));transition:width .4s ease}
+header{padding:28px 0 8px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.hero{padding:72px 0 36px;position:relative}
+h1{margin:0;position:relative;font-weight:400}
+h1 .heavy{display:block;font:800 clamp(78px,19vw,168px)/.86 var(--f-heavy);letter-spacing:-.048em;text-transform:uppercase}
+h1 .script{display:block;font:italic 400 clamp(56px,14vw,124px)/.9 var(--f-script);letter-spacing:-.02em;color:var(--orange);margin:-.22em 0 0 .9em;text-shadow:0 0 40px rgba(12,60,156,.7)}
+.side{position:absolute;right:-6px;top:90px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.lead{max-width:52ch;color:var(--muted);margin:36px 0 0;font-size:18px}
+.lead b{color:var(--ink);font-weight:500}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0 0}
+@media(max-width:700px){.meta{grid-template-columns:1fr}.side{display:none}}
+label.m{display:block}
+label.m span{display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:500 17px var(--f-body);color:var(--ink);background:var(--field);border:0;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;padding:12px 12px}
+textarea{width:100%;display:block;min-height:92px;resize:vertical;font:400 17px/1.55 var(--f-body);color:var(--ink);background:var(--field);border:0;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;padding:14px 14px}
+textarea.s{min-height:64px}
+input[type=text]:focus,textarea:focus{outline:none;border-bottom-color:var(--orange);background:rgba(241,238,231,.07);box-shadow:0 10px 30px -14px rgba(252,115,77,.35)}
+::placeholder{color:rgba(168,166,159,.55)}
+section{padding:64px 0 8px;border-top:1px solid var(--line);margin-top:56px;display:grid;grid-template-columns:120px 1fr;gap:8px 28px}
+@media(max-width:700px){section{grid-template-columns:1fr;padding-top:44px}}
+.num{font:800 clamp(72px,11vw,110px)/.9 var(--f-heavy);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(241,238,231,.3)}
+.sh{margin:0 0 30px;font-weight:400}
+.sh .heavy{font:800 clamp(34px,6vw,56px)/1 var(--f-heavy);text-transform:uppercase;letter-spacing:-.04em}
+.sh .script{font:italic 400 clamp(34px,5.6vw,52px)/1 var(--f-script);letter-spacing:-.015em;color:var(--orange);margin-left:.18em}
+.q{margin:0 0 36px}
+.q h3{margin:0;font:600 18px/1.4 var(--f-body)}
+.q h3 em{font-style:normal;color:var(--orange);font-weight:600;font-size:12px;letter-spacing:.14em;margin-right:10px}
+.ex{margin:8px 0 14px;font:italic 400 18px/1.4 var(--f-example);color:var(--muted);max-width:60ch}
+.ex::before{content:"Örnek / ";font:600 10px var(--f-body);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--red-text);margin-right:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.pair .micro{margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:block;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 15px var(--f-body);color:var(--muted);background:rgba(241,238,231,.03);transition:all .2s}
+.chip:hover span{border-color:rgba(241,238,231,.4);color:var(--ink)}
+.chip input:checked+span{border-color:var(--orange);color:var(--ink);background:rgba(252,115,77,.12)}
+.chip input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:rgba(241,238,231,.03)}
+.row.on{border-color:rgba(252,115,77,.7);background:rgba(252,115,77,.08)}
+.row .chip{flex:1}
+.row .chip span{border:0;background:none;padding:0;border-radius:0;font-size:16px;color:var(--ink)}
+.row .chip input{position:absolute;opacity:0}
+.row .chip span::before{content:"";display:inline-block;width:16px;height:16px;border:1px solid var(--muted);border-radius:4px;margin-right:12px;vertical-align:-3px}
+.row .chip input:checked+span::before{background:var(--orange);border-color:var(--orange);box-shadow:inset 0 0 0 3px var(--bg)}
+.row .chip input:checked+span{background:none}
+.star{border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;padding:2px 6px;opacity:.35}
+.row.on .star{opacity:1}
+.star[aria-pressed=true]{color:var(--orange)}
+.star:disabled{cursor:default}
+.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+footer{margin:80px 0 0;padding:40px 0 90px;border-top:1px solid var(--line)}
+.done{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.done p{margin:0;max-width:44ch;color:var(--muted)}
+.done .script{font:italic 400 38px/1 var(--f-script);color:var(--ink);display:block;margin-bottom:6px}
+button.go{font:700 15px var(--f-heavy);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:16px 32px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button.go:hover{box-shadow:0 12px 36px -10px rgba(252,115,77,.55);transform:translateY(-1px)}
+button.go:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+button.go:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+button.go.is-sending{cursor:progress}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button.ghost{font:500 15px var(--f-body);background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:15px 22px;cursor:pointer;transition:border-color .2s}
+button.ghost:hover{border-color:rgba(241,238,231,.45)}
+button.ghost:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:700px){.acts{width:100%}.acts button{flex:1 1 100%}}
+#out{margin-top:24px;display:none}
+#out textarea{min-height:220px;font-size:14px}
+.stat{margin-top:10px;color:var(--orange);min-height:1.5em;font-size:15px}
+.sign{margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<main>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><svg class="logo" viewBox="300 374 610 349" role="img" aria-label="AKV logosu"><path fill="#f1eee7" d="M301 719L408 499L509 705V374H554V597L646 499H731L792 624L851 499H899L791 721L691 516L610 602L707 719H649L554 603V719H468L408 597L349 719Z"/><circle cx="869" cy="331" r="39" fill="#e8654f"/></svg><span class="micro" lang="en">Kurucuvisuals</span></span>
+  </header>
+  <div class="hero">
+    <span class="micro side">[ marka keşif formu ]</span>
+    <h1><span class="heavy">Marka</span><span class="script">keşif formu</span></h1>
+    <p class="lead">Bu form, markanızı ve hayallerinizi anlamam için hazırlandı. <b>Doğru ya da yanlış cevap yok.</b> Dilediğiniz kadar düşünün, dilediğiniz sırayla doldurun. Emin olmadığınız yerlere "emin değilim" yazmanız yeterli, birlikte netleştiririz. Örnek cevaplar yalnızca fikir vermek için orada.</p>
+    <div class="meta">
+      <label class="m"><span class="micro">Marka / firma adı</span><input type="text" id="m_marka" autocomplete="organization"></label>
+      <label class="m"><span class="micro">Formu dolduran kişi ve görevi</span><input type="text" id="m_kisi" autocomplete="name"></label>
+      <label class="m"><span class="micro">Tarih</span><input type="text" id="m_tarih" autocomplete="off"></label>
+    </div>
+  </div>
+  <div id="form"></div>
+  <footer>
+    <div class="done">
+      <p><span class="script">Teşekkürler.</span>Bitirince "Gönder"e basmanız yeterli, cevaplarınız doğrudan bana ulaşır. Birlikte kapsama ve bütçeye karar verelim.</p>
+      <div class="acts">
+        <button class="go" id="send" type="button">Gönder</button>
+        <button class="ghost" id="copy" type="button">Cevaplarımı kopyala</button>
+      </div>
+    </div>
+    <div class="stat" id="stat" role="status"></div>
+    <div id="out"><span class="micro">Kopyalama çalışmazsa metni seçip kopyalayın</span><textarea id="outta" readonly></textarea></div>
+    <div class="sign"><span class="micro">Hazırlayan: <span lang="en">Kurucuvisuals</span></span><span class="micro">Taslağınız bu tarayıcıda saklanır, "Gönder"e basana kadar kimseye gitmez</span></div>
+  </footer>
+</div>
+</main>
+<script>
+const S=[
+{n:"01",h:"Markanız",s:"ve hikâyeniz",q:[
+ {id:"1.1",t:"Markanız ne yapıyor? Tek cümleyle anlatır mısınız?",k:"ta"},
+ {id:"1.2",t:"Bu markayı neden kurdunuz? Sizi harekete geçiren şey neydi?",k:"ta"},
+ {id:"1.3",t:"Müşterileriniz sizi neden seçiyor? (Henüz müşteriniz yoksa neden seçmeli?)",k:"ta"}]},
+{n:"02",h:"Hayaller",s:"ve hedefler",q:[
+ {id:"2.1",t:"Beş yıl sonra markanız nerede olsun? Gözünüzün önüne getirdiğiniz tabloyu anlatın.",k:"ta"},
+ {id:"2.2",t:"Yazılı bir misyon ve vizyonunuz var mı?",k:"one",o:["Evet, ekleyeceğim","Kısmen var","Hayır, birlikte belirlemek isterim"],ta:"Varsa buraya yazabilirsiniz"},
+ {id:"2.3",t:"Markanızın asla taviz vermeyeceği 3 değer nedir?",k:"ta",c:1}]},
+{n:"03",h:"Kitle",s:"ve rakipler",q:[
+ {id:"3.1",t:"Ürün veya hizmetinizi kimler kullanıyor? Yaş, meslek, yaşam tarzı gibi detayları yazın.",e:"28-40 yaş arası, İstanbul'da yaşayan, kaliteli yiyeceğe para harcayan, sosyal medyayı aktif kullanan çalışanlar.",k:"ta"},
+ {id:"3.2",t:"Hedef kitleniz dışında kalanlar kim? Kimlerin sizi seçmesini özellikle beklemiyorsunuz?",e:"Sadece en ucuz fiyatı arayanlar.",k:"ta",c:1},
+ {id:"3.3",t:"En büyük 3 rakibiniz kim ve sizden farkları ne?",e:"A markası daha ucuz ama kaynağı belli değil. B markası daha lüks ama ulaşılması zor.",k:"ta"},
+ {id:"3.4",t:"Sizi rakiplerinizden ayıran tek şey nedir?",k:"ta",c:1}]},
+{n:"04",h:"Kişilik",s:"ve ses tonu",q:[
+ {id:"4.1",t:"Markanız bir insan olsaydı nasıl biri olurdu?",e:"30'lu yaşlarında, kendinden emin ama kibirli olmayan, samimi bir danışman.",k:"ta"},
+ {id:"4.2",t:"Markanızı en iyi anlatan 3 sıfatı seçin.",k:"multi",o:["Güvenilir","Samimi","Premium","Eğlenceli","Cesur","Sade","Geleneksel","Yenilikçi","Ciddi","Genç","Sıcak","Prestijli"],ta:"Listede olmayan sıfatlar"},
+ {id:"4.3",t:"Hayran olduğunuz 3 marka ve nedeni. Sektör fark etmez, kıyafet de olur, kahve de.",e:"Apple, çünkü sade ve kendinden emin. Patagonia, çünkü değerleri net.",k:"ta"},
+ {id:"4.4",t:"Hiç benzemesini istemediğiniz bir marka veya tarz var mı?",k:"ta",c:1},
+ {id:"4.5",t:"Müşterilerinizle nasıl konuşmak istersiniz?",k:"one",o:["Resmi (siz)","Samimi (sen)","Duruma göre değişir"]}]},
+{n:"05",h:"Görsel",s:"tercihler",q:[
+ {id:"5.1",t:"Şu an bir logonuz, renginiz ya da kullandığınız materyaller var mı? Korunmasını istediğiniz bir şey var mı?",e:"Logomuz var ama eski. Yeşil rengi korumak istiyoruz, geri kalan her şey değişebilir.",k:"ta"},
+ {id:"5.2",t:"Sevdiğiniz ve kaçınmak istediğiniz renkler hangileri?",e:"Toprak tonları ve koyu yeşil olsun. Neon renkler ve kırmızı olmasın.",k:"pair",a:"Sevdiklerim",b:"Kaçındıklarım"},
+ {id:"5.3",t:"Hangi görsel stil size en yakın? Birden fazla seçebilirsiniz.",k:"multi",o:["Sade ve minimal","Klasik ve kurumsal","Modern ve cesur","Sıcak ve el yapımı","Lüks ve zarif","Eğlenceli ve renkli","Emin değilim"]},
+ {id:"5.4",t:"Beğendiğiniz görsel örnekler varsa (logo, ambalaj, web sitesi, Instagram hesabı) bağlantılarını buraya ekleyin.",k:"ta",c:1},
+ {id:"5.5",t:"Kesinlikle görmek istemediğiniz bir şey var mı?",k:"ta",c:1}]},
+{n:"06",h:"Kullanım",s:"alanları",q:[
+ {id:"6.1",t:"Kimliği nerelerde kullanacaksınız?",hint:"Kullanacağınız yerleri işaretleyin. En önemli 3 tanesinin yanındaki yıldıza dokunun.",k:"rows",o:["Kartvizit ve kurumsal yazışma (antetli kâğıt, e-posta imzası)","Sosyal medya (profil görseli, paylaşım şablonları)","Web sitesi","Tabela, dükkân veya ofis uygulamaları","Ambalaj, etiket veya ürün tasarımı","Sunum, katalog veya broşür","Sertifika, fatura veya resmi belgeler","Video ve hareketli içerik (logo animasyonu, tanıtım videosu)"],ta:"Diğer"}]},
+{n:"07",h:"Süreç",s:"ve bütçe",q:[
+ {id:"7.1",t:"Nasıl bir destek bekliyorsunuz?",k:"one",o:["Hazır stratejimiz var, yalnızca görsel kimlik","Strateji ve görsel kimlik birlikte","Her şeyi en baştan birlikte yapalım","Emin değilim"]},
+ {id:"7.2",t:"Kararı kim veriyor? Tasarımı kaç kişi onaylayacak?",k:"ta",c:1},
+ {id:"7.3",t:"Bu işin bitmesini istediğiniz bir tarih ya da bağlı olduğu bir olay var mı? (Açılış, fuar, kampanya vb.)",k:"ta",c:1},
+ {id:"7.4",t:"Bu çalışma için ayırdığınız yaklaşık bütçe aralığı nedir?",k:"one",o:["15.000 TL altı","15.000 - 30.000 TL","30.000 - 50.000 TL","50.000 TL üstü","Henüz belirlemedim, teklif bekliyorum"]}]},
+{n:"08",h:"Son",s:"söz",q:[
+ {id:"8.1",t:"Yukarıda yer bulamadığınız her şeyi buraya yazabilirsiniz: hayalleriniz, endişeleriniz, aklınızdaki detaylar, daha önce yaşadığınız kötü bir tasarım deneyimi.",k:"ta"}]}
+];
+const $=s=>document.querySelector(s), form=$("#form");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let html="";
+S.forEach((sec,si)=>{
+ html+=`<section><div class="num" aria-hidden="true">${sec.n}</div><div><h2 class="sh"><span class="heavy">${esc(sec.h)}</span><span class="script">${esc(sec.s)}</span></h2>`;
+ sec.q.forEach(q=>{
+  const id="q"+q.id.replace(".","_");
+  html+=`<div class="q" data-id="${q.id}" data-t="${esc(q.t)}"><h3><em>${q.id}</em>${esc(q.t)}</h3>`;
+  if(q.hint)html+=`<p class="hint">${esc(q.hint)}</p>`;
+  if(q.e)html+=`<p class="ex">${esc(q.e)}</p>`;else html+=`<div style="height:12px"></div>`;
+  if(q.k==="ta")html+=`<textarea id="${id}" class="${q.c?"s":""}" aria-label="${esc(q.id)} cevabınız" placeholder="Cevabınız"></textarea>`;
+  if(q.k==="pair")html+=`<div class="pair"><div><span class="micro">${q.a}</span><textarea id="${id}a" class="s"></textarea></div><div><span class="micro">${q.b}</span><textarea id="${id}b" class="s"></textarea></div></div>`;
+  if(q.k==="one"||q.k==="multi"){
+   html+=`<div class="chips" role="group">`+q.o.map((o,i)=>`<label class="chip"><input type="${q.k==="one"?"radio":"checkbox"}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")+`</div>`;
+   if(q.ta)html+=`<div style="height:12px"></div><textarea id="${id}x" class="s" placeholder="${esc(q.ta)}" aria-label="${esc(q.ta)}"></textarea>`;
+  }
+  if(q.k==="rows"){
+   html+=`<div class="rows">`+q.o.map(o=>`<div class="row"><label class="chip"><input type="checkbox" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label><button type="button" class="star" aria-pressed="false" aria-label="Öncelikli yap" disabled>★</button></div>`).join("")+`</div>`;
+   if(q.ta)html+=`<div style="height:12px"></div><textarea id="${id}x" class="s" placeholder="${esc(q.ta)}" aria-label="${esc(q.ta)}"></textarea>`;
+  }
+  html+=`</div>`;
+ });
+ html+=`</div></section>`;
+});
+form.innerHTML=html;
+const KEY="kv-marka-kesif-v1";
+const fields=()=>[...document.querySelectorAll("input[type=text],textarea:not(#outta),.q input,.star")];
+function save(){
+ try{
+  const d={};
+  document.querySelectorAll("input[type=text],textarea:not(#outta)").forEach(e=>d[e.id]=e.value);
+  d.chk=[...document.querySelectorAll(".q input:checked")].map(e=>e.name+"|"+e.value);
+  d.stars=[...document.querySelectorAll(".star[aria-pressed=true]")].map(b=>b.parentElement.querySelector("input").value);
+  localStorage.setItem(KEY,JSON.stringify(d));
+ }catch(e){}
+}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(!d)return;
+  document.querySelectorAll("input[type=text],textarea:not(#outta)").forEach(e=>{if(d[e.id])e.value=d[e.id]});
+  (d.chk||[]).forEach(s=>{const [n,v]=s.split("|");document.querySelectorAll(".q input").forEach(e=>{if(e.name===n&&e.value===v)e.checked=true})});
+  (d.stars||[]).forEach(v=>document.querySelectorAll(".row").forEach(r=>{const i=r.querySelector("input");if(i.value===v&&i.checked)r.querySelector(".star").setAttribute("aria-pressed","true")}));
+ }catch(e){}
+}
+function sync(){
+ document.querySelectorAll(".row").forEach(r=>{
+  const on=r.querySelector("input").checked,b=r.querySelector(".star");
+  r.classList.toggle("on",on);b.disabled=!on;
+  if(!on)b.setAttribute("aria-pressed","false");
+ });
+ document.querySelectorAll(".q").forEach(q=>{
+  const st=q.querySelectorAll(".star[aria-pressed=true]").length;
+  q.querySelectorAll(".star[aria-pressed=false]").forEach(b=>{ if(b.closest(".row").classList.contains("on")) b.disabled=st>=3; });
+ });
+ const qs=[...document.querySelectorAll(".q")];
+ let done=0;
+ qs.forEach(q=>{
+  const t=[...q.querySelectorAll("textarea")].some(x=>x.value.trim());
+  const c=q.querySelector("input:checked");
+  if(t||c)done++;
+ });
+ $("#prog").style.width=Math.round(done/qs.length*100)+"%";
+}
+function grow(e){if(e.tagName==="TEXTAREA"){e.style.height="auto";e.style.height=Math.max(e.scrollHeight,e.classList.contains("s")?64:92)+"px"}}
+document.addEventListener("input",e=>{grow(e.target);sync();save()});
+document.addEventListener("change",()=>{sync();save()});
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".star");
+ if(b&&!b.disabled){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");sync();save()}
+});
+const t=$("#m_tarih"); t.value=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+load();document.querySelectorAll("textarea").forEach(grow);sync();
+function build(){
+ let o="MARKA KEŞİF FORMU\n\n";
+ o+="Marka / firma: "+($("#m_marka").value||"-")+"\nDolduran: "+($("#m_kisi").value||"-")+"\nTarih: "+($("#m_tarih").value||"-")+"\n";
+ S.forEach(sec=>{
+  o+="\n== "+sec.n+". "+sec.h+" "+sec.s+" ==\n";
+  sec.q.forEach(q=>{
+   const id="q"+q.id.replace(".","_");
+   let a=[];
+   if(q.k==="ta"){const v=$("#"+id).value.trim();if(v)a.push(v)}
+   if(q.k==="pair"){const x=$("#"+id+"a").value.trim(),y=$("#"+id+"b").value.trim();if(x)a.push(q.a+": "+x);if(y)a.push(q.b+": "+y)}
+   if(q.k==="one"||q.k==="multi"||q.k==="rows"){
+    const rows=[...document.querySelectorAll(`input[name="${id}"]:checked`)];
+    if(rows.length){a.push(rows.map(r=>{const st=r.closest(".row")&&r.closest(".row").querySelector(".star[aria-pressed=true]");return r.value+(st?" ★":"")}).join(", "))}
+    const x=$("#"+id+"x");if(x&&x.value.trim())a.push((q.ta||"Not")+": "+x.value.trim());
+   }
+   o+="\n"+q.id+" "+q.t+"\n"+(a.length?a.join("\n"):"(boş)")+"\n";
+  });
+ });
+ return o;
+}
+// "Gönder": the answers go to Arda by email through Web3Forms (the same service and key as the
+// /project/ form; mail arrives at info@ardakurucu.com). If sending fails, the copy route still works.
+const WEB3FORMS_KEY="dd0de98e-2962-415b-9ee9-035a22033b31";
+$("#send").addEventListener("click",async()=>{
+ const btn=$("#send"),st=$("#stat"),text=build(),marka=$("#m_marka").value.trim(),kisi=$("#m_kisi").value.trim();
+ btn.disabled=true;btn.classList.add("is-sending");btn.textContent="Gönderiliyor…";st.textContent="";
+ try{
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Marka keşif formu — "+(marka||"isimsiz"),from_name:"ardakurucu.com — Marka keşif formu",marka:marka||"-",dolduran:kisi||"-",tarih:$("#m_tarih").value||"-",cevaplar:text})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw new Error(j.message||r.status);
+  st.textContent="Gönderildi, teşekkürler. Cevaplarınız bana ulaştı; en kısa sürede dönüş yapacağım.";
+  btn.classList.remove("is-sending");btn.textContent="Gönderildi";
+ }catch(e){
+  btn.classList.remove("is-sending");
+  st.textContent="Şu an gönderilemedi. \"Cevaplarımı kopyala\" ile kopyalayıp bana WhatsApp veya e-postayla (info@ardakurucu.com) iletebilirsiniz.";
+  btn.disabled=false;btn.textContent="Tekrar dene";
+ }
+});
+$("#copy").addEventListener("click",async()=>{
+ const text=build(),st=$("#stat");
+ $("#outta").value=text;
+ try{await navigator.clipboard.writeText(text);st.textContent="Kopyalandı. Şimdi bana yapıştırıp gönderebilirsiniz.";$("#out").style.display="none"}
+ catch(e){st.textContent="Otomatik kopyalama çalışmadı. Aşağıdaki metni seçip kopyalayın.";$("#out").style.display="block";$("#outta").focus();$("#outta").select()}
+});
+</script>
+</body>
+</html>
