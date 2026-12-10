@@ -15,7 +15,8 @@ export const ui = {
     loader: {label: 'Preparing the portfolio', role: 'VISUAL CREATIVE', status: 'PREPARING VISUAL JOURNEY'},
     hero: {
       index: 'INDEPENDENT VISUAL CREATIVE',
-      title: ['VISUALS WITH', 'A STORY AND STYLE.'],
+      // First line: [text, italic?] pieces — the big words in Le Murmure, the little joining word in italics.
+      title: [[['VISUALS', false], ['with', true]], 'a story and style.'],
       summary: ['Videography, photography and design.', 'Built around an idea, made to feel personal.'],
       explore: 'EXPLORE WORK',
       discuss: 'DISCUSS A PROJECT',
@@ -25,7 +26,7 @@ export const ui = {
     },
     work: {
       eyebrow: '01 / THE WORK',
-      title: ['SELECTED', 'WORK.'],
+      title: ['SELECTED', 'work.'],
       intro: 'A considered sequence of moving and still image projects—credit and contribution made visible.',
       viewing: 'VIEWING',
       filterLabel: 'Filter selected work',
@@ -38,7 +39,7 @@ export const ui = {
     },
     approach: {
       eyebrow: '02 / THE APPROACH',
-      title: ['CONCEPT FIRST.', 'MEDIUM SECOND.'],
+      title: ['CONCEPT FIRST.', 'medium second.'],
       body: 'A strong visual starts before the camera turns on. The process moves from idea and mood to composition, light and rhythm—then chooses the medium that makes it feel right.',
       steps: ['Idea', 'Image', 'Edit', 'Feeling'],
       services: {
@@ -49,7 +50,7 @@ export const ui = {
     },
     about: {
       eyebrow: '03 / ABOUT',
-      title: ['ARDA KURUCU', 'VISUAL CREATIVE.'],
+      title: ['ARDA KURUCU', 'visual creative.'],
       body: [
         'Arda is an Istanbul-based visual creative working across video, photography and editing. His practice is grounded in visual concept: finding the image, rhythm and point of view that makes each project feel specific.',
         'This portfolio is designed for collaboration with people making something personal—especially independent artists and individuals.',
@@ -59,7 +60,7 @@ export const ui = {
     contact: {
       eyebrow: '04 / GET IN TOUCH',
       // [plain, italic, plain] for each of the two lines
-      title: [['HAVE AN ', 'IDEA?', ''], ["LET'S MAKE IT ", 'VISUAL.', '']],
+      title: [['HAVE AN ', 'idea?', ''], ["LET'S MAKE IT ", 'visual.', '']],
       start: 'Start a project with Arda',
       prompt: 'Tell me the idea, the format, your location and when you’d like to make it.',
       save: 'Save my details',
@@ -105,7 +106,7 @@ export const ui = {
     loader: {label: 'Portfolyo hazırlanıyor', role: 'GÖRSEL YARATICI', status: 'GÖRSEL YOLCULUK HAZIRLANIYOR'},
     hero: {
       index: 'BAĞIMSIZ GÖRSEL YARATICI',
-      title: ['HİKAYE VE TARZ', 'SAHİBİ GÖRSELLER.'],
+      title: [[['HİKAYE', false], ['ve', true], ['TARZ', false]], 'sahibi görseller.'],
       summary: ['Video, fotoğraf ve tasarım.', 'Bir fikir etrafında kurulan, kişisel hissettiren işler.'],
       explore: 'İŞLERİ KEŞFET',
       discuss: 'PROJENİ KONUŞALIM',
@@ -128,7 +129,7 @@ export const ui = {
     },
     approach: {
       eyebrow: '02 / YAKLAŞIM',
-      title: ['ÖNCE KONSEPT.', 'SONRA MECRA.'],
+      title: ['ÖNCE KONSEPT.', 'sonra mecra.'],
       body: 'Güçlü bir görsel çekimden önce üretilir. Süreç fikir ile başlar, kompozisyon, açı ve ışık ile devam eder. Doğru hissettirecek mecrada izleyiciyle buluşur.',
       steps: ['Fikir', 'Görüntü', 'Kurgu', 'His'],
       services: {
@@ -139,7 +140,7 @@ export const ui = {
     },
     about: {
       eyebrow: '03 / HAKKIMDA',
-      title: ['ARDA KURUCU', 'GÖRSEL YARATICI.'],
+      title: ['ARDA KURUCU', 'görsel yaratıcı.'],
       body: [
         'Arda, İstanbul’da yaşayan; video, fotoğraf ve kurgu alanlarında çalışan bir görsel yaratıcı. Odağında görsel dil ve benzersiz tarz var. Her projede kendine has hikayeyi, görüntüyü ve ritmi bulmak asıl hedefi.',
         'Bu portfolyo, kişisel bir şey üreten insanlarla—özellikle bağımsız sanatçılar ve bireylerle—iş birliği için tasarlandı.',
@@ -148,7 +149,7 @@ export const ui = {
     },
     contact: {
       eyebrow: '04 / İLETİŞİM',
-      title: [['BİR ', 'FİKRİN', ' Mİ VAR?'], ['HADİ ', 'GÖRSELE', ' DÖKELİM.']],
+      title: [['BİR ', 'fikrin', ' Mİ VAR?'], ['HADİ ', 'görsele', ' DÖKELİM.']],
       start: 'Arda ile bir proje başlat',
       prompt: 'Fikrini, formatı, konumunu ve ne zaman çekmek istediğini anlat.',
       save: 'Bilgilerimi kaydet',

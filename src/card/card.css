@@ -4,8 +4,8 @@ html, body { margin: 0; background: #0b0b0a; color: #f3f1ea; }
 body { font-family: Switzer, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a, button { color: inherit; font: inherit; }
 a { text-decoration: none; }
-em { font-family: Newsreader, serif; font-weight: 400; }
-.mono { font: 500 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+em { font-family: 'Brygada 1918', Georgia, serif; font-weight: 400; }
+.mono { font: 500 10px/1.5 'Martian Mono', ui-monospace, monospace; font-stretch: 87.5%; letter-spacing: .1em; text-transform: uppercase; }
 .ar { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 
 .card { position: relative; min-height: 100svh; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
@@ -29,8 +29,8 @@ em { font-family: Newsreader, serif; font-weight: 400; }
 
 .content { position: relative; z-index: 2; padding: 28px 22px calc(26px + env(safe-area-inset-bottom)); }
 .meta { margin: 0; color: #8f8c84; }
-h1 { margin: 10px 0 0; font-size: clamp(46px, 14vw, 60px); line-height: .86; letter-spacing: -.045em; text-transform: uppercase; font-weight: 700; }
-h1 em { display: block; text-transform: none; font-size: .8em; letter-spacing: -.02em; color: #d9d4c7; }
+h1 { margin: 10px 0 0; font-family: 'Le Murmure', Switzer, sans-serif; font-size: clamp(64px, 19vw, 84px); line-height: .86; letter-spacing: .004em; text-transform: uppercase; font-weight: 400; }
+h1 em { display: block; margin-top: .1em; text-transform: none; font-size: .56em; letter-spacing: 0; color: #d9d4c7; }
 .role { margin: 14px 0 24px; color: #b9b6ad; font-size: 14px; line-height: 1.45; }
 
 .rows a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid rgba(243,241,234,.18); font-size: 15px; transition: padding .25s ease, color .25s ease; }

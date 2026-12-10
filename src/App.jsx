@@ -6,12 +6,12 @@ import {layoutGallery} from './galleryLayout.js';
 import {thumb, ratioOf} from './media.js';
 import BandVideo from './BandVideo.jsx';
 import Title from './Title.jsx';
+import HeroWaves from './HeroWaves.jsx';
 import {createPortal} from 'react-dom';
 import {LOGO_DOT, LOGO_PATH, LOGO_VIEWBOX} from './brand.js';
 import {LANGS, LangContext, initialLang, localizeProjects, saveLang, ui, useLang} from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
-const Ambient = lazy(() => import('./Ambient.jsx'));
 const WorkJourney = lazy(() => import('./WorkJourney.jsx'));
 const ServiceStory = lazy(() => import('./ServiceStory.jsx'));
 const services = ['videography', 'photography', 'illustration'];
@@ -537,9 +537,11 @@ export default function App() {
       <Header open={menuOpen} setOpen={setMenuOpen} />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          {useWebgl && <Suspense fallback={null}><Ambient /></Suspense>}
+          <HeroWaves />
           <div className="hero-index eyebrow" data-intro><span>{t.hero.index}</span></div>
-          <h1 id="hero-title" data-intro><span>{t.hero.title[0]}</span><em>{t.hero.title[1]}</em></h1>
+          <h1 id="hero-title" data-intro><span>{t.hero.title[0].map(([text, italic], index) => (italic
+            ? <i className="hero-joint" key={index}>{text}</i>
+            : <React.Fragment key={index}>{index > 0 && ' '}{text}{index < t.hero.title[0].length - 1 && ' '}</React.Fragment>))}</span><em>{t.hero.title[1]}</em></h1>
           <div className="hero-lower">
             <div className="hero-summary" data-intro>
               <p>{t.hero.summary[0]}<br />{t.hero.summary[1]}</p>

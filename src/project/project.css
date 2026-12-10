@@ -4,8 +4,8 @@ html, body { margin: 0; background: #0b0b0a; color: #f3f1ea; }
 body { font-family: Switzer, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a, button, input, textarea { color: inherit; font: inherit; }
 a { text-decoration: none; }
-em { font-family: Newsreader, serif; font-weight: 400; }
-.mono { font: 500 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+em { font-family: 'Brygada 1918', Georgia, serif; font-weight: 400; }
+.mono { font: 500 10px/1.5 'Martian Mono', ui-monospace, monospace; font-stretch: 87.5%; letter-spacing: .1em; text-transform: uppercase; }
 .ar { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 
 .page { max-width: 620px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom)); }
@@ -21,8 +21,8 @@ em { font-family: Newsreader, serif; font-weight: 400; }
 
 .meta { margin: 0; color: #8f8c84; }
 .intro { margin-top: 56px; }
-h1, h2 { margin: 12px 0 0; font-size: clamp(40px, 11vw, 64px); line-height: .9; letter-spacing: -.045em; text-transform: uppercase; font-weight: 700; }
-h1 em, h2 em { text-transform: none; letter-spacing: -.02em; color: #d9d4c7; }
+h1, h2 { margin: 12px 0 0; font-family: 'Le Murmure', Switzer, sans-serif; font-size: clamp(54px, 15vw, 88px); line-height: .9; letter-spacing: .004em; text-transform: uppercase; font-weight: 400; }
+h1 em, h2 em { text-transform: none; letter-spacing: 0; font-size: .72em; color: #d9d4c7; }
 .lead { margin: 18px 0 0; color: #b9b6ad; font-size: 15px; line-height: 1.55; max-width: 460px; }
 
 form { margin-top: 40px; display: grid; gap: 22px; }

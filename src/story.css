@@ -12,7 +12,7 @@
 .story-header .eyebrow{color:var(--muted)}
 .story-header h2{margin:8px 0 0;font-size:clamp(26px,3.2vw,46px);line-height:.9;letter-spacing:-.036em;text-transform:uppercase}
 .story-stages{display:flex;gap:4px}
-.story-stages button{display:flex;gap:8px;padding:11px 12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font:500 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+.story-stages button{display:flex;gap:8px;padding:11px 12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font:500 10px/1 'Martian Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
 .story-stages button span{opacity:.6}
 .story-stages button.is-active,.story-stages button:hover{color:var(--ink);border-top-color:var(--ink)}
 .story-close{justify-self:end;padding:4px 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
@@ -22,7 +22,7 @@
 .story-panel{position:relative;flex:1 1 0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(118px,16vh,170px) var(--pad) 70px}
 .story-panel-copy .eyebrow{color:var(--muted)}
 .story-panel-copy h3{margin:10px 0 0;font-size:clamp(30px,4.2vw,64px);line-height:.92;letter-spacing:-.036em;text-transform:uppercase}
-.story-panel-copy h3 em{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:400;font-size:.55em;letter-spacing:-.012em;text-transform:none;color:var(--muted)}
+.story-panel-copy h3 em{font-family:'Brygada 1918',Georgia,'Times New Roman',serif;font-weight:400;font-size:.55em;letter-spacing:-.012em;text-transform:none;color:var(--muted)}
 /* Scenes sit left of centre so the scroll cue has its own space on the right. */
 .story-scene{min-height:0;display:flex;align-items:center;justify-content:center;padding:12px clamp(110px,16vw,260px) 0 0}
 .story-letter{position:absolute;left:0;top:0;z-index:2;width:80px;height:56px;opacity:0;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
@@ -43,7 +43,7 @@
 .scene .paper-mask{stroke:#faf8f3;stroke-width:3.4}
 .scene .ui-line{fill:none;stroke:#6a6a66;stroke-width:3;stroke-linecap:round}
 .scene .vf-line{fill:none;stroke:#171817;stroke-width:2.64}
-.scene .vf-text{font:500 18px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#171817}
+.scene .vf-text{font:500 18px 'Martian Mono',ui-monospace,monospace;fill:#171817}
 .scene .thread{fill:none;stroke:#a3271a;stroke-width:1.8;stroke-dasharray:1200}
 .scene .a,.scene .sparkle,.scene .palm,.scene .typing,.scene .mouth,.scene .speech,.scene .playhead,.scene .rec-dot{transform-box:fill-box;transform-origin:center}
 
