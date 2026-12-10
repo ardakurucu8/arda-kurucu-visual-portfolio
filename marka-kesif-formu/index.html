@@ -106,6 +106,7 @@ button.go:hover{box-shadow:0 12px 36px -10px rgba(252,115,77,.55);transform:tran
 button.go:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 button.go:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
 button.go.is-sending{cursor:progress}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 button.ghost{font:500 15px var(--f-body);background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:15px 22px;cursor:pointer;transition:border-color .2s}
 button.ghost:hover{border-color:rgba(241,238,231,.45)}
@@ -138,6 +139,7 @@ button.ghost:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
   <footer>
     <div class="done">
       <p><span class="script">Teşekkürler.</span>Bitirince "Gönder"e basmanız yeterli, cevaplarınız doğrudan bana ulaşır. Birlikte kapsama ve bütçeye karar verelim.</p>
+      <label class="trap" aria-hidden="true">Bu alanı boş bırakın <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off"></label>
       <div class="acts">
         <button class="go" id="send" type="button">Gönder</button>
         <button class="ghost" id="copy" type="button">Cevaplarımı kopyala</button>
@@ -145,7 +147,7 @@ button.ghost:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
     </div>
     <div class="stat" id="stat" role="status"></div>
     <div id="out"><span class="micro">Kopyalama çalışmazsa metni seçip kopyalayın</span><textarea id="outta" readonly></textarea></div>
-    <div class="sign"><span class="micro">Hazırlayan: <span lang="en">Kurucuvisuals</span></span><span class="micro">Taslağınız bu tarayıcıda saklanır, "Gönder"e basana kadar kimseye gitmez</span></div>
+    <div class="sign"><span class="micro">Hazırlayan: <span lang="en">Kurucuvisuals</span></span><span class="micro">Taslağınız bu tarayıcıda saklanır ve gönderdikten sonra silinir</span></div>
   </footer>
 </div>
 </main>
@@ -213,7 +215,9 @@ S.forEach((sec,si)=>{
 form.innerHTML=html;
 const KEY="kv-marka-kesif-v1";
 const fields=()=>[...document.querySelectorAll("input[type=text],textarea:not(#outta),.q input,.star")];
+let sent=false;
 function save(){
+ if(sent)return;
  try{
   const d={};
   document.querySelectorAll("input[type=text],textarea:not(#outta)").forEach(e=>d[e.id]=e.value);
@@ -282,15 +286,17 @@ function build(){
 // /project/ form; mail arrives at info@ardakurucu.com). If sending fails, the copy route still works.
 const WEB3FORMS_KEY="dd0de98e-2962-415b-9ee9-035a22033b31";
 $("#send").addEventListener("click",async()=>{
- const btn=$("#send"),st=$("#stat"),text=build(),marka=$("#m_marka").value.trim(),kisi=$("#m_kisi").value.trim();
+ const btn=$("#send"),st=$("#stat"),text=build(),marka=$("#m_marka").value.trim(),kisi=$("#m_kisi").value.trim(),trap=$("#botcheck").checked;
  btn.disabled=true;btn.classList.add("is-sending");btn.textContent="Gönderiliyor…";st.textContent="";
  try{
+  if(trap)throw new Error("trap"); // filled in by a bot: send nothing
   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Marka keşif formu — "+(marka||"isimsiz"),from_name:"ardakurucu.com — Marka keşif formu",marka:marka||"-",dolduran:kisi||"-",tarih:$("#m_tarih").value||"-",cevaplar:text})});
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,botcheck:trap,subject:"Marka keşif formu — "+(marka||"isimsiz"),from_name:"ardakurucu.com — Marka keşif formu",marka:marka||"-",dolduran:kisi||"-",tarih:$("#m_tarih").value||"-",cevaplar:text})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw new Error(j.message||r.status);
   st.textContent="Gönderildi, teşekkürler. Cevaplarınız bana ulaştı; en kısa sürede dönüş yapacağım.";
   btn.classList.remove("is-sending");btn.textContent="Gönderildi";
+  sent=true;try{localStorage.removeItem(KEY)}catch(e){}
  }catch(e){
   btn.classList.remove("is-sending");
   st.textContent="Şu an gönderilemedi. \"Cevaplarımı kopyala\" ile kopyalayıp bana WhatsApp veya e-postayla (info@ardakurucu.com) iletebilirsiniz.";
