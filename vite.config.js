@@ -23,6 +23,7 @@ export default defineConfig({
         project: 'project/index.html',
         // Brand discovery form for clients: only reached by a direct link (noindex, not linked, not in the sitemap).
         brandForm: 'marka-kesif-formu/index.html',
+        brandAnalysis: 'marka-analiz-formu/index.html', // same rules: direct link only
         notFound: '404.html',
       },
     },

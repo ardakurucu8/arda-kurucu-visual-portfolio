@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Marka Analiz Formu — Kurucuvisuals</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1216">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<!-- Only reached by a direct link: not linked from the site, noindex, not in the sitemap. Sister page: /marka-kesif-formu/. -->
+<link rel="preload" href="/fonts/le-murmure.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk-latin-ext.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk-latin.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bg:#0d1216;--ink:#f1eee7;--muted:#a8a69f;--or:#fc734d;--line:rgba(241,238,231,.16);color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 17px/1.55 'Space Grotesk',system-ui,sans-serif;background:radial-gradient(900px 620px at 10% -8%,rgba(12,60,156,.5),transparent 62%) fixed,var(--bg)}
+main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
+.brand{display:flex;align-items:center;gap:14px}.logo{height:20px;width:auto;display:block;overflow:visible}
+.micro{font:500 11px/1.5 'Martian Mono',ui-monospace,monospace;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:clamp(44px,6vw,80px) 0 28px;font:400 clamp(92px,23vw,190px)/.86 'Le Murmure',Switzer,sans-serif;text-transform:uppercase}
+h1 i{display:block;margin-top:-.12em;font:italic 400 .52em/1.05 'Brygada 1918',Georgia,serif;text-transform:none;color:var(--or)}
+.lead{color:var(--muted)}.lead b{color:var(--ink)}
+h2{margin:56px 0 24px;padding-top:28px;border-top:1px solid var(--line);font:400 clamp(40px,7vw,58px)/1 'Le Murmure',Switzer,sans-serif;text-transform:uppercase}
+h2 span{color:var(--or);margin-right:10px}
+.q{margin:0 0 28px}label{display:block;font-weight:600}
+label em{font-style:normal;font-size:12px;color:var(--or);margin-right:10px;letter-spacing:.1em}
+.q p{margin:4px 0 0;color:var(--muted);font-size:15px}
+input,textarea{width:100%;margin-top:10px;padding:12px;font:inherit;color:var(--ink);background:rgba(241,238,231,.05);border:0;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--or);outline-offset:1px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+button{font:600 15px 'Space Grotesk',system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:15px 26px;cursor:pointer;background:none;color:var(--ink)}
+#send{background:var(--ink);color:var(--bg);border-color:var(--ink);letter-spacing:.08em;text-transform:uppercase;padding:15px 34px}
+#send:disabled{opacity:.55;cursor:default}#send.is-sending{cursor:progress}
+button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){.acts button{flex:1 1 100%}}
+#st{color:var(--or)}#out{display:none;min-height:240px;font-size:14px}
+</style></head><body><main>
+<div class="brand"><svg class="logo" viewBox="300 374 610 349" role="img" aria-label="AKV logosu"><path fill="#f1eee7" d="M301 719L408 499L509 705V374H554V597L646 499H731L792 624L851 499H899L791 721L691 516L610 602L707 719H649L554 603V719H468L408 597L349 719Z"/><circle cx="869" cy="331" r="39" fill="#e8654f"/></svg><span class="micro"><span lang="en">Kurucuvisuals</span> · Marka Röntgeni</span></div>
+<h1>Marka<i>analiz formu</i></h1>
+<p class="lead">Markanızı incelemeye başlamadan önce, internetten göremeyeceğimiz şeyleri sizden duymak istiyoruz. <b>Yaklaşık 10-15 dakika.</b> Kısa ve dürüst cevap yeterli; bilmiyorsanız "bilmiyorum" yazın. Paylaştıklarınız yalnızca bu çalışmada kullanılır.</p>
+<label for="m">Marka / firma adı</label><input id="m" autocomplete="organization">
+<label for="k" style="margin-top:16px">Dolduran kişi ve görevi</label><input id="k" autocomplete="name">
+<section><h2><span>01</span> Sizi tanıyalım</h2><div class="q"><label for="q1"><em>01</em>Ne yapıyorsunuz ve en çok nerede (şehir, bölge, ülke) hizmet veriyorsunuz?</label><p>İki üç cümle yeterli.</p><textarea id="q1" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q2"><em>02</em>İnsanlar sizi hangi adlarla arayıp anıyor?</label><p>Eski adınız, kısaltmanız, sık yapılan yazım hatası, sizinle karıştırılan firmalar.</p><textarea id="q2" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q3"><em>03</em>Size ait internet sitesi ve hesaplar hangileri? Kim yönetiyor?</label><p>Bağlantı ya da kullanıcı adı. Kullanmadıklarınızı da yazın. Şifre yazmayın.</p><textarea id="q3" rows="3" placeholder="Cevabınız"></textarea></div></section><section><h2><span>02</span> Müşterileriniz</h2><div class="q"><label for="q4"><em>04</em>Sizden en çok kim hizmet alıyor?</label><p>Sektör, firma büyüklüğü ya da kişi profili; kararı kimin verdiği.</p><textarea id="q4" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q5"><em>05</em>Yeni müşteriler sizi en çok nereden buluyor?</label><p>Tavsiye, Google, sosyal medya, ihale, aracı... Sırayla yazın.</p><textarea id="q5" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q6"><em>06</em>Sizi seçenler neden seçiyor?</label><p>Mümkünse onların kendi sözleriyle.</p><textarea id="q6" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q7"><em>07</em>Teklif verip alamadığınız ya da kaybettiğiniz müşteriler neden gidiyor?</label><textarea id="q7" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q8"><em>08</em>Size en sık hangi soruları soruyor, neye itiraz ediyorlar?</label><textarea id="q8" rows="3" placeholder="Cevabınız"></textarea></div></section><section><h2><span>03</span> İşiniz ve hedefiniz</h2><div class="q"><label for="q9"><em>09</em>En çok kazandıran hizmetiniz hangisi? Büyütmek istediğiniz hangisi?</label><p>Yaklaşık oran ya da rakam paylaşabilirseniz işimize yarar.</p><textarea id="q9" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q10"><em>10</em>Önümüzdeki 12 ayda ne olursa &quot;iyi bir yıldı&quot; dersiniz?</label><textarea id="q10" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q11"><em>11</em>En güçlü üç rakibiniz kim? Sizden farkları ne?</label><textarea id="q11" rows="3" placeholder="Cevabınız"></textarea></div></section><section><h2><span>04</span> Sorunlar ve beklentiler</h2><div class="q"><label for="q12"><em>12</em>Şimdiye kadar hangi tanıtımı denediniz, ne sonuç aldınız?</label><p>Reklam, içerik, fuar, etkinlik, ajans...</p><textarea id="q12" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q13"><em>13</em>Sizce şu an en büyük sorununuz ne?</label><textarea id="q13" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q14"><em>14</em>Bildiğiniz bir şikâyet, olumsuz olay ya da yakında sizi etkileyecek bir değişiklik var mı?</label><p>Mevzuat, belge yenileme, ortaklık, taşınma, isim değişikliği...</p><textarea id="q14" rows="3" placeholder="Cevabınız"></textarea></div><div class="q"><label for="q15"><em>15</em>Logonuz ve renklerinizde korunmasını istediğiniz ne var? Bu rapordan en çok neyi öğrenmek istersiniz?</label><textarea id="q15" rows="3" placeholder="Cevabınız"></textarea></div></section>
+<label class="trap" aria-hidden="true">Bu alanı boş bırakın <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off"></label>
+<div class="acts"><button id="send" type="button">Gönder</button><button id="copy" type="button">Cevaplarımı kopyala</button></div>
+<p id="st" role="status"></p><textarea id="out" readonly aria-label="Cevap metni"></textarea>
+<p class="micro">Taslağınız bu tarayıcıda saklanır ve gönderdikten sonra silinir.</p>
+</main><script>
+const KEY="kv-rontgen-on-v1", WEB3FORMS_KEY="dd0de98e-2962-415b-9ee9-035a22033b31";
+const $=(id)=>document.getElementById(id), fields=[...document.querySelectorAll("input:not(#botcheck),textarea:not(#out)")];
+const st=$("st"), out=$("out"); let sent=false;
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)fields.forEach((e)=>{if(d[e.id])e.value=d[e.id]})}catch(e){}
+document.addEventListener("input",()=>{ // the draft stays on this device until the form is sent
+ if(sent)return;
+ try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(fields.map((e)=>[e.id,e.value]))))}catch(e){}
+});
+function build(){
+ let t="MARKA ANALİZ FORMU\n\nMarka: "+($("m").value.trim()||"-")+"\nDolduran: "+($("k").value.trim()||"-")+"\n";
+ document.querySelectorAll(".q").forEach((q)=>{t+="\n"+q.querySelector("label").textContent.replace(/^(\d+)/,"$1. ")+"\n"+(q.querySelector("textarea").value.trim()||"(boş)")+"\n"});
+ return t;
+}
+// "Gönder" emails the answers to Arda through Web3Forms, like /project/ and /marka-kesif-formu/.
+$("send").addEventListener("click",async()=>{
+ const btn=$("send"), marka=$("m").value.trim();
+ if(!fields.some((e)=>e.value.trim())){st.textContent="Form henüz boş. En az bir soruyu cevaplayıp tekrar deneyin.";return}
+ btn.disabled=true;btn.classList.add("is-sending");btn.textContent="Gönderiliyor…";st.textContent="";
+ try{
+  if($("botcheck").checked)throw new Error("trap"); // filled in by a bot: send nothing
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,botcheck:false,subject:"Marka analiz formu — "+(marka||"isimsiz"),from_name:"ardakurucu.com — Marka analiz formu",marka:marka||"-",dolduran:$("k").value.trim()||"-",cevaplar:build()})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw new Error(j.message||r.status);
+  sent=true;try{localStorage.removeItem(KEY)}catch(e){}
+  btn.textContent="Gönderildi";st.textContent="Gönderildi, teşekkürler. Cevaplarınız bize ulaştı.";
+ }catch(e){
+  btn.disabled=false;btn.textContent="Tekrar dene";
+  st.textContent='Şu an gönderilemedi. "Cevaplarımı kopyala" ile kopyalayıp WhatsApp ya da e-postayla (info@ardakurucu.com) iletebilirsiniz.';
+ }
+ btn.classList.remove("is-sending");
+});
+$("copy").addEventListener("click",async()=>{
+ const t=build();out.value=t;
+ try{await navigator.clipboard.writeText(t);out.style.display="none";st.textContent="Kopyalandı. WhatsApp ya da e-postaya yapıştırıp gönderin."}
+ catch(e){out.style.display="block";out.select();st.textContent="Kopyalanamadı. Alttaki metni seçip kopyalayın."}
+});
+</script></body></html>
