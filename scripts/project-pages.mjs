@@ -1,4 +1,4 @@
-// After `vite build`: writes dist/work/<slug>/index.html for every project — the same app,
+// After `vite build`: writes dist/work/<slug>/index.html for every project: the same app,
 // with that project's title, description and link-preview image (public/og/<slug>.jpg), so a
 // single project can be shared. The app opens the project from the address on load.
 // Also rewrites dist/sitemap.xml with the project pages.
@@ -19,7 +19,7 @@ const pages = [...projects.map((project) => [project.slug, project]), ...Object.
 
 for (const [path, project] of pages) {
   const url = `${site}/work/${project.slug}/`;
-  const title = escape(`${project.title} — Arda Kurucu`);
+  const title = escape(`${project.title} | Arda Kurucu`);
   const description = escape(project.summary);
   const image = existsSync(`public/og/${project.slug}.jpg`) ? `${site}/og/${project.slug}.jpg` : `${site}/og-image.jpg`;
   let html = page;
@@ -38,7 +38,20 @@ for (const [path, project] of pages) {
   writeFileSync(`dist/work/${path}/index.html`, html);
 }
 
-const urls = ['/', '/card/', '/project/', ...projects.map((project) => `/work/${project.slug}/`)];
+// /work/: the plain list of every project.
+{
+  const url = `${site}/work/`;
+  let html = page;
+  html = swap(html, /<title>[^<]*<\/title>/, '<title>All works | Arda Kurucu</title>');
+  for (const name of ['name="description"', 'property="og:description"', 'name="twitter:description"']) html = swap(html, new RegExp(`(<meta ${name} content=")[^"]*`), '$1Every film, photo series and design project by Arda Kurucu on one page.');
+  for (const name of ['property="og:title"', 'name="twitter:title"']) html = swap(html, new RegExp(`(<meta ${name} content=")[^"]*`), '$1All works | Arda Kurucu');
+  html = swap(html, /(<link rel="canonical" href=")[^"]*/, `$1${url}`);
+  html = swap(html, /(<meta property="og:url" content=")[^"]*/, `$1${url}`);
+  html = swap(html, /\s*<link rel="preload" as="image"[^>]*>/, ''); // the hero poster is not on this page
+  writeFileSync('dist/work/index.html', html);
+}
+
+const urls = ['/', '/work/', '/card/', '/project/', ...projects.map((project) => `/work/${project.slug}/`)];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((path) => `  <url><loc>${site}${path}</loc></url>`).join('\n')}

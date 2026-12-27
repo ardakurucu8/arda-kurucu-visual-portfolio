@@ -9,12 +9,11 @@ export {LANGS, initialLang, saveLang};
 export const ui = {
   en: {
     skip: 'Skip to content',
-    nav: {work: 'WORK', approach: 'APPROACH', about: 'ABOUT', contact: 'CONTACT', card: 'CARD', cardLabel: 'Digital card', menu: 'MENU', close: 'CLOSE', language: 'Language'},
+    nav: {work: 'WORK', list: 'LIST VIEW', approach: 'APPROACH', about: 'ABOUT', contact: 'CONTACT', card: 'CARD', cardLabel: 'Digital card', menu: 'MENU', close: 'CLOSE', language: 'Language'},
     descriptor: 'Visual Creative',
     city: 'Istanbul',
     loader: {label: 'Preparing the portfolio', role: 'VISUAL CREATIVE', status: 'PREPARING VISUAL JOURNEY'},
     hero: {
-      index: 'INDEPENDENT VISUAL CREATIVE',
       // First line: [text, italic?] pieces — the big words in Le Murmure, the little joining word in italics.
       title: [[['VISUALS', false], ['with', true]], 'a story and style.'],
       summary: ['Videography, photography and design.', 'Built around an idea, made to feel personal.'],
@@ -27,7 +26,7 @@ export const ui = {
     work: {
       eyebrow: '01 / THE WORK',
       title: ['SELECTED', 'work.'],
-      intro: 'A considered sequence of moving and still image projects—credit and contribution made visible.',
+      intro: 'A considered selection of films and photographs, with every credit and contribution clearly stated.',
       viewing: 'VIEWING',
       filterLabel: 'Filter selected work',
       filters: {All: 'All', Video: 'Video', Photography: 'Photography', 'AI / Generative': 'AI / Generative'},
@@ -35,12 +34,18 @@ export const ui = {
       view: 'VIEW PROJECT',
       viewLabel: (title, role) => `View ${title}. ${role}`,
       travel: 'SCROLL TO TRAVEL',
-      disclaimer: 'RELEASE STATUS — Public portfolio use of the supplied media was confirmed on 02 November 2026. AI-generated work is kept separate from Photography and explicitly disclosed.',
+      disclaimer: 'RELEASE STATUS: Public portfolio use of the supplied media was confirmed on 02 November 2026. AI-generated work is kept separate from Photography and always disclosed.',
+    },
+    all: {
+      eyebrow: 'THE WORK / LIST',
+      title: ['ALL', 'works.'],
+      intro: 'Every project on one page. Choose one to see its films and photographs.',
+      docTitle: 'All works | Arda Kurucu',
     },
     approach: {
       eyebrow: '02 / THE APPROACH',
       title: ['CONCEPT FIRST.', 'medium second.'],
-      body: 'A strong visual starts before the camera turns on. The process moves from idea and mood to composition, light and rhythm—then chooses the medium that makes it feel right.',
+      body: 'A strong visual starts before the camera turns on. The process begins with an idea and a mood, then moves through composition, light and rhythm. The medium comes last, chosen because it makes the work feel right.',
       steps: ['Idea', 'Image', 'Edit', 'Feeling'],
       services: {
         videography: ['Videography', 'Concept-led moving images for artists and personal projects.'],
@@ -53,9 +58,9 @@ export const ui = {
       title: ['ARDA KURUCU', 'visual creative.'],
       body: [
         'Arda is an Istanbul-based visual creative working across video, photography and editing. His practice is grounded in visual concept: finding the image, rhythm and point of view that makes each project feel specific.',
-        'This portfolio is designed for collaboration with people making something personal—especially independent artists and individuals.',
+        'This portfolio is an invitation to collaborate, made for people creating something personal, especially independent artists and individuals.',
       ],
-      facts: ['BASED / ISTANBUL', 'AVAILABLE / PROJECT-BASED'],
+      facts: ['BASED / ISTANBUL'],
     },
     contact: {
       eyebrow: '04 / GET IN TOUCH',
@@ -79,13 +84,13 @@ export const ui = {
       status: 'Status',
       previous: 'PREVIOUS',
       next: 'NEXT',
-      shareTitle: (title) => `${title} — Arda Kurucu`,
+      shareTitle: (title) => `${title} | Arda Kurucu`,
     },
     photos: {
       selection: (title) => `${title} image selection`,
       open: (n, total) => `Open photo ${n} of ${total}`,
       image: (title, n) => `${title} selected image ${n}`,
-      photo: (title, n, total) => `${title} — photo ${n} of ${total}`,
+      photo: (title, n, total) => `${title}, photo ${n} of ${total}`,
       previous: 'Previous photo',
       next: 'Next photo',
     },
@@ -100,12 +105,11 @@ export const ui = {
 
   tr: {
     skip: 'İçeriğe geç',
-    nav: {work: 'İŞLER', approach: 'YAKLAŞIM', about: 'HAKKIMDA', contact: 'İLETİŞİM', card: 'KART', cardLabel: 'Dijital kart', menu: 'MENÜ', close: 'KAPAT', language: 'Dil'},
+    nav: {work: 'İŞLER', list: 'LİSTE GÖRÜNÜMÜ', approach: 'YAKLAŞIM', about: 'HAKKIMDA', contact: 'İLETİŞİM', card: 'KART', cardLabel: 'Dijital kart', menu: 'MENÜ', close: 'KAPAT', language: 'Dil'},
     descriptor: 'Görsel Yaratıcı',
     city: 'İstanbul',
     loader: {label: 'Portfolyo hazırlanıyor', role: 'GÖRSEL YARATICI', status: 'GÖRSEL YOLCULUK HAZIRLANIYOR'},
     hero: {
-      index: 'BAĞIMSIZ GÖRSEL YARATICI',
       title: [[['HİKAYE', false], ['ve', true], ['TARZ', false]], 'sahibi görseller.'],
       summary: ['Video, fotoğraf ve tasarım.', 'Bir fikir etrafında kurulan, kişisel hissettiren işler.'],
       explore: 'İŞLERİ KEŞFET',
@@ -127,6 +131,12 @@ export const ui = {
       travel: 'GEZMEK İÇİN KAYDIR',
       disclaimer: 'YAYIN DURUMU — Paylaşılan medyanın portfolyoda herkese açık kullanımı 2 Kasım 2026’da onaylandı. Yapay zekâ ile üretilen işler Fotoğraf’tan ayrı tutulur ve açıkça belirtilir.',
     },
+    all: {
+      eyebrow: 'İŞLER / LİSTE',
+      title: ['TÜM', 'işler.'],
+      intro: 'Bütün projeler tek sayfada. Filmlerini ve fotoğraflarını görmek için birini seç.',
+      docTitle: 'Tüm işler | Arda Kurucu',
+    },
     approach: {
       eyebrow: '02 / YAKLAŞIM',
       title: ['ÖNCE KONSEPT.', 'sonra mecra.'],
@@ -145,7 +155,7 @@ export const ui = {
         'Arda, İstanbul’da yaşayan; video, fotoğraf ve kurgu alanlarında çalışan bir görsel yaratıcı. Odağında görsel dil ve benzersiz tarz var. Her projede kendine has hikayeyi, görüntüyü ve ritmi bulmak asıl hedefi.',
         'Bu portfolyo, kişisel bir şey üreten insanlarla—özellikle bağımsız sanatçılar ve bireylerle—iş birliği için tasarlandı.',
       ],
-      facts: ['KONUM / İSTANBUL', 'ÇALIŞMA / PROJE BAZLI'],
+      facts: ['KONUM / İSTANBUL'],
     },
     contact: {
       eyebrow: '04 / İLETİŞİM',
@@ -168,7 +178,7 @@ export const ui = {
       status: 'Durum',
       previous: 'ÖNCEKİ',
       next: 'SONRAKİ',
-      shareTitle: (title) => `${title} — Arda Kurucu`,
+      shareTitle: (title) => `${title} | Arda Kurucu`,
     },
     photos: {
       selection: (title) => `${title} fotoğraf seçkisi`,

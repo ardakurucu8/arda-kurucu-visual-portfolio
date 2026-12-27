@@ -3,13 +3,13 @@ import {translatePage} from '../lang.js';
 
 const words = translatePage({
   en: {
-    title: 'Arda Kurucu — Digital card', meta: 'Digital card', tagline: 'moving images.', role: 'Visual Creative — videography, photography & design.',
+    title: 'Arda Kurucu | Digital card', meta: 'Digital card', tagline: 'moving images.', role: 'Visual Creative. Videography, photography & design.',
     options: 'Contact options', works: 'Selected works', start: 'Start a project', save: 'Save contact',
     qrOpen: 'Tap to show QR code', qrTitle: 'Scan to open this card', qrLabel: 'QR code for this card', qrClose: 'Close ×',
     inApp: 'On iPhone only Safari can add a contact from a website. Open this page in Safari and tap Save contact again.', copy: 'Copy link', copied: 'Link copied',
   },
   tr: {
-    title: 'Arda Kurucu — Dijital kart', meta: 'Dijital kart', tagline: 'hareketli görüntüler.', role: 'Görsel Yaratıcı — video, fotoğraf ve tasarım.',
+    title: 'Arda Kurucu | Dijital kart', meta: 'Dijital kart', tagline: 'hareketli görüntüler.', role: 'Görsel Yaratıcı — video, fotoğraf ve tasarım.',
     options: 'İletişim seçenekleri', works: 'Seçkiler', start: 'Proje başlat', save: 'Kişiyi kaydet',
     qrOpen: 'QR kodu göstermek için dokun', qrTitle: 'Bu kartı açmak için tara', qrLabel: 'Bu kartın QR kodu', qrClose: 'Kapat ×',
     inApp: 'iPhone’da bir siteden kişi eklemeyi sadece Safari yapabiliyor. Sayfayı Safari’de açıp Kişiyi kaydet’e tekrar dokun.', copy: 'Linki kopyala', copied: 'Link kopyalandı',

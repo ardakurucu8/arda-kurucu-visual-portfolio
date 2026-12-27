@@ -23,7 +23,7 @@ export const projects = [
     alt: 'Bright commercial production set with crew and talent inside a furnished room',
     status: 'Public portfolio use confirmed',
     label: 'VIDEO / BEHIND THE SCENES',
-    summary: 'Behind the scenes of the İstikbal × Society commercial—a warm, daylight set balancing a polished image with visible on-set energy.',
+    summary: 'Behind the scenes of the İstikbal × Society commercial. A warm, daylit set where a polished image meets the visible energy of the crew.',
     context: 'Confirm Arda’s exact contribution and the official campaign name.',
   },
   {
@@ -41,7 +41,7 @@ export const projects = [
     alt: 'Bride in a white robe looking out over the Bosphorus from a balcony',
     status: 'Public portfolio use confirmed',
     label: 'VIDEO / PRE-WEDDING',
-    summary: 'Two pre-wedding films for Tanabay and Sasha—soft morning light, the Bosphorus and small gestures.',
+    summary: 'Two pre-wedding films for Tanabay and Sasha, built from soft morning light, the Bosphorus and small gestures.',
     context: 'Confirm whether the couple’s names should appear publicly.',
   },
   {
@@ -59,7 +59,7 @@ export const projects = [
     alt: 'Friends gathered around an outdoor table during a weekend in Sapanca',
     status: 'Public portfolio use confirmed · personal project',
     label: 'VIDEO / EDIT',
-    summary: 'A music-led edit of a winter weekend with friends in Sapanca—kitchen chaos, pool-side light and late nights cut to rhythm.',
+    summary: 'A winter weekend with friends in Sapanca, edited to music. Kitchen chaos, poolside light and late nights, all cut to rhythm.',
     context: 'Personal project. Confirm whether everyone featured is happy to appear.',
   },
   {
@@ -80,7 +80,7 @@ export const projects = [
     alt: 'Two men standing by a car at the edge of a forest road in a still from the short film vasiyet.',
     status: 'Public portfolio use confirmed',
     label: 'VIDEO / SHORT FILM',
-    summary: 'A short film written and directed by Arda Kurucu and Nafiz Can Yazıcıoğlu—trailer and two looks behind the camera.',
+    summary: 'A short film written and directed by Arda Kurucu and Nafiz Can Yazıcıoğlu. Watch the trailer and two looks behind the camera.',
     context: 'Confirm cast and crew credits for public display.',
   },
   {
@@ -99,7 +99,7 @@ export const projects = [
     alt: 'The Çalkala title glowing on a studio monitor in a dark room',
     status: 'Public portfolio use confirmed',
     label: 'VIDEO / STUDIO SESSION',
-    summary: 'A studio session for Çalkala—vivid title treatment, low studio light and music-led pacing.',
+    summary: 'A studio session for Çalkala, with a vivid title treatment, low studio light and a pace led by the music.',
     context: 'Confirm the official artist wording.',
   },
   {
@@ -119,7 +119,7 @@ export const projects = [
     alt: 'The 1907 crest on a lit, ribbed wall inside Lubemak Lounge',
     status: 'Public portfolio use confirmed',
     label: 'VIDEO / CORPORATE',
-    summary: 'Promo films for brands, made with Lyro Digital: Lubemak Lounge in the 1907 stand of Fenerbahçe’s Chobani Stadium—fans, families and match-day atmosphere—and the launch of powerpool.ai, software developed under ES Kariyer in its tenth year.',
+    summary: 'Promo films for brands, made with Lyro Digital. Two follow the fans, families and match-day atmosphere of Lubemak Lounge, in the 1907 stand of Fenerbahçe’s Chobani Stadium. The third covers the launch of powerpool.ai, software developed under ES Kariyer in its tenth year.',
     context: 'Confirm the year and how the client and partner should be credited.',
   },
   {
@@ -140,7 +140,7 @@ export const projects = [
     alt: 'Ballroom dancer in a red costume captured mid-performance',
     status: 'Public portfolio use confirmed',
     label: 'PHOTOGRAPHY / DANCESPORT',
-    summary: 'Ballroom and Latin competitions—METU Open, METU Cup, Can Cup, Ankara Open, the Turkish Championship and the Batumi Ten Dance World Cup—focused on movement, expression and split-second structure.',
+    summary: 'Ballroom and Latin competitions, photographed for movement, expression and split-second structure. Events include METU Open, METU Cup, Can Cup, Ankara Open, the Turkish Championship and the Batumi Ten Dance World Cup.',
     context: 'Confirm whether dancers’ names should be credited on individual images.',
   },
   {
@@ -157,7 +157,7 @@ export const projects = [
     alt: 'A large iridescent soap bubble suspended against a grey evening sky',
     status: 'Public portfolio use confirmed',
     label: 'PHOTOGRAPHY / CITY & COLOUR',
-    summary: 'City light, strange scale and fleeting details—from saturated night streets to quiet daylight colour studies.',
+    summary: 'City light, strange scale and fleeting details, from saturated night streets to quiet colour studies in daylight.',
     context: 'Confirm locations and dates if they should be shown.',
   },
   {
@@ -174,7 +174,7 @@ export const projects = [
     alt: 'Editorial portrait of a woman reading at a softly lit restaurant table',
     status: 'Public portfolio use confirmed',
     label: 'PHOTOGRAPHY / PORTRAIT',
-    summary: 'Editorial and studio portraits shaped through architecture, directional light and a quiet mood—personal without becoming generic.',
+    summary: 'Editorial and studio portraits shaped by architecture, directional light and a quiet mood. Personal, never generic.',
     context: 'Confirm whether sitters’ names should be credited on individual images.',
   },
   {

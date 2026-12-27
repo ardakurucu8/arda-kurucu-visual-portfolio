@@ -35,7 +35,7 @@ button{font:600 15px 'Space Grotesk',system-ui,sans-serif;border:1px solid var(-
 button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){.acts button{flex:1 1 100%}}
-#st{color:var(--or)}#out{display:none;min-height:240px;font-size:14px}
+#st{color:var(--or)}#st.ok{color:#3df58a;font-weight:600}#out{display:none;min-height:240px;font-size:14px}
 </style></head><body><main>
 <div class="brand"><svg class="logo" viewBox="300 374 610 349" role="img" aria-label="AKV logosu"><path fill="#f1eee7" d="M301 719L408 499L509 705V374H554V597L646 499H731L792 624L851 499H899L791 721L691 516L610 602L707 719H649L554 603V719H468L408 597L349 719Z"/><circle cx="869" cy="331" r="39" fill="#e8654f"/></svg><span class="micro"><span lang="en">Kurucuvisuals</span> · Marka Röntgeni</span></div>
 <h1>Marka<i>analiz formu</i></h1>
@@ -73,7 +73,7 @@ $("send").addEventListener("click",async()=>{
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw new Error(j.message||r.status);
   sent=true;try{localStorage.removeItem(KEY)}catch(e){}
-  btn.textContent="Gönderildi";st.textContent="Gönderildi, teşekkürler. Cevaplarınız bize ulaştı.";
+  btn.textContent="Gönderildi";st.classList.add("ok");st.textContent="Gönderildi, teşekkürler. Cevaplarınız bize ulaştı.";
  }catch(e){
   btn.disabled=false;btn.textContent="Tekrar dene";
   st.textContent='Şu an gönderilemedi. "Cevaplarımı kopyala" ile kopyalayıp WhatsApp ya da e-postayla (info@ardakurucu.com) iletebilirsiniz.';
@@ -81,6 +81,7 @@ $("send").addEventListener("click",async()=>{
  btn.classList.remove("is-sending");
 });
 $("copy").addEventListener("click",async()=>{
+ st.classList.remove("ok");
  const t=build();out.value=t;
  try{await navigator.clipboard.writeText(t);out.style.display="none";st.textContent="Kopyalandı. WhatsApp ya da e-postaya yapıştırıp gönderin."}
  catch(e){out.style.display="block";out.select();st.textContent="Kopyalanamadı. Alttaki metni seçip kopyalayın."}

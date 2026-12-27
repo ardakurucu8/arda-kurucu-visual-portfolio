@@ -242,6 +242,10 @@ const indexFromPath = () => {
   return index >= 0 ? index : null;
 };
 const SITE_TITLE = document.title;
+// /work/ is the plain list of every project: same app, no 3D journey and no entrance animations.
+const LIST_VIEW = /^\/work\/?$/.test(window.location.pathname);
+const HOME = LIST_VIEW ? '/work/' : '/';
+const section = (id) => (LIST_VIEW ? `/#${id}` : `#${id}`);
 
 function ProjectDialog({project, index, onClose, onNavigate}) {
   const {t} = useLang();
@@ -312,7 +316,7 @@ function ProjectDialog({project, index, onClose, onNavigate}) {
         </header>
         <div className={`dialog-visual${clip ? ' has-video' : ''}`}>
           {clip
-            ? <BandVideo key={clip.src} src={clip.src} poster={clipIndex === 0 ? thumb(project.cover) : clip.poster} label={`${project.title} — ${clip.title}`} />
+            ? <BandVideo key={clip.src} src={clip.src} poster={clipIndex === 0 ? thumb(project.cover) : clip.poster} label={`${project.title}, ${clip.title}`} />
             : <span className="band dialog-photo" style={{'--r': ratioOf(project.cover)}}><img src={thumb(project.cover)} alt={project.alt} /></span>}
           <span className="media-flag">{project.label}</span>
         </div>
@@ -379,7 +383,7 @@ function Header({open, setOpen}) {
   const closeMenu = () => setOpen(false);
   return (
     <header className={`site-header ${open ? 'menu-open' : ''}`} id="top">
-      <a className="wordmark" href="#top" onClick={(event) => { closeMenu(); scrollToTop(event); }}>
+      <a className="wordmark" href={LIST_VIEW ? '/' : '#top'} onClick={(event) => { closeMenu(); if (!LIST_VIEW) scrollToTop(event); }}>
         <span>ARDA KURUCU</span>
         <i className="wordmark-divider" aria-hidden="true" />
         <StudioMark />
@@ -389,10 +393,11 @@ function Header({open, setOpen}) {
       </button>
       <div className="header-center">
         <nav className="site-nav" id="site-navigation" aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>{t.nav.work}</a>
-          <a href="#approach" onClick={closeMenu}>{t.nav.approach}</a>
-          <a href="#about" onClick={closeMenu}>{t.nav.about}</a>
-          <a href="#contact" onClick={closeMenu}>{t.nav.contact}</a>
+          {/* WORK lands on the 3D area, whose own button opens the list view (/work/). */}
+          <a href={section('work-3d')} onClick={closeMenu}>{t.nav.work}</a>
+          <a href={section('approach')} onClick={closeMenu}>{t.nav.approach}</a>
+          <a href={section('about')} onClick={closeMenu}>{t.nav.about}</a>
+          <a href={section('contact')} onClick={closeMenu}>{t.nav.contact}</a>
           <LangSwitch className="lang-switch lang-switch-menu" lang={lang} setLang={setLang} label={t.nav.language} />
         </nav>
         <a className="header-ig" href={copy.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -414,6 +419,43 @@ function Header({open, setOpen}) {
       </div>
       <span className="header-meta">{t.descriptor} / {t.city}</span>
     </header>
+  );
+}
+
+// Every project as a plain row, for visitors who want to see all the work at once.
+function WorkList({list, visible, filter, setFilter, onOpen}) {
+  const {t} = useLang();
+  return (
+    <main id="main" className="section all-works">
+      <p className="eyebrow">{t.all.eyebrow}</p>
+      <div className="section-title-row"><h1>{t.all.title[0]} <em>{t.all.title[1]}</em></h1><p>{t.all.intro}</p></div>
+      <div className="work-toolbar">
+        <p className="eyebrow">{t.work.viewing} <strong>{String(visible.length).padStart(2, '0')}</strong></p>
+        <div className="filters" role="group" aria-label={t.work.filterLabel}>
+          {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{t.work.filters[item]}</button>)}
+        </div>
+      </div>
+      <ul className="all-list">
+        {visible.map((project, index) => (
+          <li key={project.slug}>
+            {/* A real link, so a project can also be opened in a new tab. */}
+            <a href={projectPath(project)} onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              event.preventDefault();
+              onOpen(project);
+            }}>
+              <span className="all-count">{String(list.indexOf(project) + 1).padStart(2, '0')}</span>
+              <span className="band-box all-thumb"><span className="band band-cover" style={{'--r': ratioOf(project.cover)}}><img src={thumb(project.cover)} loading={index > 5 ? 'lazy' : 'eager'} decoding="async" alt="" /></span></span>
+              <strong><Title project={project} /></strong>
+              <span className="all-facts"><span>{project.genre}</span><span>{project.role}</span></span>
+              <span className="all-year">{project.year}</span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a className="pill pill-dark" href="/project/">{t.hero.discuss} <Arrow /></a>
+    </main>
   );
 }
 
@@ -455,8 +497,8 @@ export default function App() {
   useEffect(() => {
     const previous = previousIndex.current;
     previousIndex.current = selectedIndex;
-    document.title = selectedIndex === null ? SITE_TITLE : `${list[selectedIndex].title} — Arda Kurucu`;
-    const target = selectedIndex === null ? '/' : projectPath(projects[selectedIndex]);
+    document.title = selectedIndex === null ? (LIST_VIEW ? t.all.docTitle : SITE_TITLE) : `${list[selectedIndex].title} | Arda Kurucu`;
+    const target = selectedIndex === null ? HOME : projectPath(projects[selectedIndex]);
     if (window.location.pathname === target) return;
     if (selectedIndex !== null && previous === null) {
       history.pushState({project: true}, '', target);
@@ -467,7 +509,7 @@ export default function App() {
       pushedProject.current = false;
       history.back();
     } else {
-      history.replaceState(null, '', '/');
+      history.replaceState(null, '', HOME);
     }
   }, [selectedIndex, list]);
   useEffect(() => {
@@ -479,21 +521,29 @@ export default function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-  const [menuOpen, setMenuOpen] = useState(false);
-  // The 3D Work valley (three.js) only loads once the visitor nears the Work section.
-  const workSentinel = useRef(null);
-  const [nearWork, setNearWork] = useState(() => window.location.hash === '#work');
+  // Coming from another page to /#work, /#about…: the section only exists once React has drawn it,
+  // so the browser's own jump finds nothing. Do it here.
   useEffect(() => {
-    if (nearWork || !workSentinel.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setNearWork(true); }, {rootMargin: '300px 0px'});
-    observer.observe(workSentinel.current);
-    return () => observer.disconnect();
-  }, [nearWork]);
+    if (LIST_VIEW || window.location.hash.length < 2) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+  }, []);
+  const [menuOpen, setMenuOpen] = useState(false);
   // Decided before the first paint, so the Work section is dark (with its gradient) from the
   // start instead of switching from light to dark when the 3D journey finishes loading.
   const [journeyMode, setJourneyMode] = useState(journeyModeNow);
   const useWebgl = journeyMode === 'desktop';
   const mobileJourney = journeyMode === 'mobile';
+  // The 3D Work valley (three.js) only loads once the visitor nears the Work section. The watched
+  // element is the tall placeholder itself, so arriving from below (e.g. /#approach, then
+  // scrolling up) loads it too.
+  const journeySpaceRef = useRef(null);
+  const [nearWork, setNearWork] = useState(() => window.location.hash.startsWith('#work'));
+  useEffect(() => {
+    if (nearWork || !journeySpaceRef.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setNearWork(true); }, {rootMargin: '300px 0px'});
+    observer.observe(journeySpaceRef.current);
+    return () => observer.disconnect();
+  }, [nearWork, journeyMode]);
   const appRef = useRef(null);
 
   useEffect(() => {
@@ -507,7 +557,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (LIST_VIEW || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.fromTo('[data-intro]', {autoAlpha: 0, y: 22}, {autoAlpha: 1, y: 0, duration: .85, stagger: .08, ease: 'power3.out'});
       gsap.utils.toArray('[data-reveal]').forEach((element) => {
@@ -529,6 +579,19 @@ export default function App() {
   const [story, setStory] = useState(null);
   const openStory = (slug, trigger) => setStory({slug, trigger});
 
+  const dialog = selectedIndex !== null && <ProjectDialog project={list[selectedIndex]} index={selectedIndex} onClose={() => setSelectedIndex(null)} onNavigate={navigateProject} />;
+
+  if (LIST_VIEW) {
+    return (
+      <LangContext.Provider value={langValue}>
+        <a className="skip-link" href="#main">{t.skip}</a>
+        <Header open={menuOpen} setOpen={setMenuOpen} />
+        <WorkList list={list} visible={visible} filter={filter} setFilter={setFilter} onOpen={openProject} />
+        {dialog}
+      </LangContext.Provider>
+    );
+  }
+
   return (
     <LangContext.Provider value={langValue}>
     <div ref={appRef}>
@@ -538,7 +601,6 @@ export default function App() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <HeroWaves />
-          <div className="hero-index eyebrow" data-intro><span>{t.hero.index}</span></div>
           <h1 id="hero-title" data-intro><span>{t.hero.title[0].map(([text, italic], index) => (italic
             ? <i className="hero-joint" key={index}>{text}</i>
             : <React.Fragment key={index}>{index > 0 && ' '}{text}{index < t.hero.title[0].length - 1 && ' '}</React.Fragment>))}</span><em>{t.hero.title[1]}</em></h1>
@@ -571,8 +633,8 @@ export default function App() {
               {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{t.work.filters[item]}</button>)}
             </div>
           </div>
-          <span ref={workSentinel} aria-hidden="true" />
-          {(useWebgl || mobileJourney) && !nearWork && <div className="journey-loading eyebrow" style={journeySpace(visible.length)} aria-hidden="true" />}
+          <div id="work-3d">
+          {(useWebgl || mobileJourney) && !nearWork && <div ref={journeySpaceRef} className="journey-loading eyebrow" style={journeySpace(visible.length)} aria-hidden="true" />}
           {(useWebgl || mobileJourney) && nearWork && <Suspense fallback={<div className="journey-loading eyebrow" style={journeySpace(visible.length)}>{t.work.preparing}</div>}><WorkJourney key={useWebgl ? 'desktop' : 'mobile'} items={visible} onOpen={openProject} mobile={!useWebgl} /></Suspense>}
           <div className={`project-grid ${useWebgl || mobileJourney ? 'project-grid-fallback' : ''}${mobileJourney ? ' project-grid-hidden' : ''}`}>
             {visible.map((project, visibleIndex) => {
@@ -591,6 +653,7 @@ export default function App() {
                 </button>
               );
             })}
+          </div>
           </div>
           <p className="content-disclaimer" data-reveal>{t.work.disclaimer}</p>
         </section>
@@ -653,7 +716,7 @@ export default function App() {
         </section>
       </main>
       {story && <Suspense fallback={null}><ServiceStory slug={story.slug} trigger={story.trigger} title={t.approach.services[story.slug][0]} onClose={() => setStory(null)} /></Suspense>}
-      {selectedIndex !== null && <ProjectDialog project={list[selectedIndex]} index={selectedIndex} onClose={() => setSelectedIndex(null)} onNavigate={navigateProject} />}
+      {dialog}
     </div>
     </LangContext.Provider>
   );

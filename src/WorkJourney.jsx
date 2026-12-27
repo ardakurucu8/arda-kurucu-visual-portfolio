@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {thumb} from './media.js';
 import Title from './Title.jsx';
+import ListIcon from './ListIcon.jsx';
 import {useLang} from './i18n.js';
 import {Canvas, useFrame, useThree} from '@react-three/fiber';
 import * as THREE from 'three';
@@ -281,10 +282,6 @@ function Rig({targetRef, progressRef, camZRef, cardsRef, layout, camStart, camEn
   return null;
 }
 
-function QualityBadge({quality}) {
-  return <span className="journey-quality" aria-label={`Visual quality: ${quality}`}>LIVE TERRAIN / {quality.toUpperCase()}</span>;
-}
-
 // Phones render on demand at ~30fps instead of every display frame.
 function FrameCap({active, fps}) {
   const invalidate = useThree((state) => state.invalidate);
@@ -381,10 +378,10 @@ export default function WorkJourney({items, onOpen, mobile = false}) {
           </Canvas>
         </div>
         <div className="journey-vignette" aria-hidden="true" />
-        <div className="journey-chrome eyebrow" aria-hidden="true">
-          <span>{t.work.travel}</span>
-          <QualityBadge quality={quality} />
-          <span>{String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+        <div className="journey-chrome eyebrow">
+          <span aria-hidden="true">{t.work.travel}</span>
+          <a className="journey-list" href="/work/"><ListIcon />{t.nav.list}</a>
+          <span aria-hidden="true">{String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
         </div>
         <div className="journey-stage">
           {items.map((project, index) => (

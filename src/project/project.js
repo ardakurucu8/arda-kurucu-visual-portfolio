@@ -7,9 +7,9 @@ import {translatePage} from '../lang.js';
 let lang = 'en';
 const words = translatePage({
   en: {
-    title: 'Start a project — Arda Kurucu', back: 'Portfolio', meta: 'Start a project',
+    title: 'Start a project | Arda Kurucu', back: 'Portfolio', meta: 'Start a project',
     heading: 'Have an <em>idea?</em><br />Let’s make it <em>visual.</em>',
-    lead: 'Tell me the idea, the format, your location and when you’d like to make it. A starting point—or just the feeling you want the work to leave behind—is enough.',
+    lead: 'Tell me the idea, the format, your location and when you’d like to make it. A starting point is enough, and so is the feeling you want the work to leave behind.',
     name: 'Name', email: 'Email', type: 'Project type', videography: 'Videography', photography: 'Photography', illustration: 'Illustration Design', other: 'Something else',
     when: 'When <small>approximate</small>', whenHint: 'e.g. March 2027', location: 'Location', locationHint: 'e.g. Istanbul',
     idea: 'The idea', ideaHint: 'What would you like to make? Format, mood, references…', send: 'Send', sending: 'Sending…', or: 'Or email',
@@ -18,7 +18,7 @@ const words = translatePage({
     sentMeta: 'Message sent', thanks: 'Thank <em>you.</em>', thanksLead: 'Your message is on its way. I’ll get back to you by email as soon as I can.', backFull: 'Back to the portfolio',
   },
   tr: {
-    title: 'Proje başlat — Arda Kurucu', back: 'Portfolyo', meta: 'Proje başlat',
+    title: 'Proje başlat | Arda Kurucu', back: 'Portfolyo', meta: 'Proje başlat',
     heading: 'Bir <em>fikrin</em> mi var?<br />Hadi <em>görsele</em> dökelim.',
     lead: 'Fikrini, formatı, konumunu ve ne zaman çekmek istediğini anlat. Bir başlangıç noktası—ya da sadece işin bırakmasını istediğin his—yeterli.',
     name: 'Ad soyad', email: 'E-posta', type: 'Proje türü', videography: 'Videografi', photography: 'Fotoğraf', illustration: 'İllüstrasyon Tasarım', other: 'Başka bir şey',

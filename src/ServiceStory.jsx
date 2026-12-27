@@ -865,7 +865,7 @@ export default function ServiceStory({slug, title, trigger, onClose}) {
                     <section className={`story-panel${playing ? ' is-playing' : ''}${index === last && arrived ? ' is-arrived' : ''}`} data-stage={index} key={name} aria-label={`${String(index + 1).padStart(2, '0')} ${name}: ${caption}`}>
                       <div className="story-panel-copy">
                         <p className="eyebrow">{String(index + 1).padStart(2, '0')} / {name.toUpperCase()}</p>
-                        <h3>{name}<em> — {caption}</em></h3>
+                        <h3>{name} <em>{caption}</em></h3>
                       </div>
                       <div className="story-scene" key={playing ? `play-${cycle}` : 'idle'}><Scene /></div>
                     </section>
